@@ -2,7 +2,9 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/CINEMA/CINEMA.iml" filepath="$PROJECT_DIR$/CINEMA/CINEMA.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/projeto-cinema-ALG.iml" filepath="$PROJECT_DIR$/.idea/projeto-cinema-ALG.iml" />
+      <module fileurl="file://$PROJECT_DIR$/CINEMA/src.iml" filepath="$PROJECT_DIR$/CINEMA/src.iml" />
     </modules>
   </component>
 </project>
