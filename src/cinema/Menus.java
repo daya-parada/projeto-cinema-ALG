@@ -1,12 +1,13 @@
 package cinema;
 
-public class Menus {
+import java.io.FileNotFoundException;
 
+public class Menus {
 
     /**
      * Menu Switch Case principal
      */
-    public static void mainMenu() {
+    public static void mainMenu() throws FileNotFoundException {
         int opcaoUtilizador = 0;
         do {
             System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
@@ -14,19 +15,23 @@ public class Menus {
             System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
             System.out.println("-Bem vindo ao Menu Principal do Cinema Grande Ecrã!-");
             System.out.println("----------------------------------------------------");
-            System.out.println("Por favor, identifique-se:");
+            System.out.println("-- Por favor, identifique-se!                     --");
             System.out.println("----------------------------------------------------");
             System.out.println("[1] Equipa da Administração");
             System.out.println("[2] Cliente");
-            System.out.println("[0] Sair");
+            System.out.println("[0] Encerrar");
             System.out.println("----------------------------------------------------");
-            opcaoUtilizador = Biblioteca.lerInteiro("Introduza agora uma opção válida: ");
+            opcaoUtilizador = Biblioteca.lerInteiro("Introduza uma opção válida: ");
+            System.out.println("----------------------------------------------------");
 
             switch (opcaoUtilizador) {
                 case 0:
-                    System.out.println("Ok. Escolheu sair...");
-                    System.out.println("Volte sempre!");
-                    return;
+                    System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
+                    System.out.println("xxx                                              xxx");
+                    System.out.println("xxx                  VOLTE SEMPRE!               xxx");
+                    System.out.println("xxx                                              xxx");
+                    System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
+                    break;
                 case 1: //admin
                     //solicitar login e senha
                     Menus.adminMenu();
@@ -35,23 +40,23 @@ public class Menus {
                     Menus.clienteMenu();
                     break;
                 default:
-                    System.out.println("Ooops! Esta opção é inválida. O Menu Principal será agora reiniciado.");
+                    System.out.println("Ooops! Esta opção não é válida. O Menu Principal será agora reiniciado.");
+                    System.out.println("----------------------------------------------------");
             }
         } while (opcaoUtilizador!= 0);
     }
 
 
-
-    public static void adminMenu() {
+    public static void adminMenu() throws FileNotFoundException {
         int opcaoUtilizador = 0;
         do {
-            System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
-            System.out.println("xxx               Administração              xxx");
-            System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
-            System.out.println("--Bem Vindo ao Menu da Equipa de Adminstração!--");
-            System.out.println("------------------------------------------------");
-            System.out.println("O que desejas fazer?");
-            System.out.println("------------------------------------------------");
+            System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
+            System.out.println("xxx                 Administração                xxx");
+            System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
+            System.out.println("----Bem Vindo ao Menu da Equipa de Adminstração!----");
+            System.out.println("----------------------------------------------------");
+            System.out.println("-- O que deseja fazer?                            --");
+            System.out.println("----------------------------------------------------");
             System.out.println("[1] Consultar Ficheiros");
             System.out.println("[2] Consultar Estatísticas Gerais de Vendas");
             System.out.println("[3] Consultar Receita por Sala");
@@ -59,16 +64,18 @@ public class Menus {
             System.out.println("[5] Ver Top 3 Filmes de maior receita"); //fim
             System.out.println("[6] Resetar a lotação de uma sala"); //fim
             System.out.println("[0] Retornar ao Menu Principal");
-            System.out.println("--------------------------------------------------");
+            System.out.println("----------------------------------------------------");
             opcaoUtilizador = Biblioteca.lerInteiro("Introduza uma opção válida: ");
+            System.out.println("----------------------------------------------------");
 
             switch (opcaoUtilizador) {
                 case 0:
-                    System.out.println("OK!");
-                    System.out.println("Escolheu retornar ao Menu Principal...");
+                    System.out.println("OK! Escolheu retornar ao Menu Principal...");
                     System.out.println("O Menu Principal será agora reiniciado.");
-                    return;
+                    System.out.println("----------------------------------------------------");
+                    break;
                 case 1:
+                    Biblioteca.menuFicheiros();
                     break;
                 case 2:
                     break;
@@ -81,12 +88,14 @@ public class Menus {
                 case 6:
                     break;
             default:
-                System.out.println("Ooops! Esta opção é inválida. O Menu da Administração será agora reiniciado.");
+                System.out.println("Ooops! Esta opção não é válida.");
+                System.out.println("O Menu da Administração será agora reiniciado.");
+                System.out.println("----------------------------------------------------");
             }
         } while (opcaoUtilizador!= 0);
     }
 
-    public static void clienteMenu() {
+    public static void clienteMenu() throws FileNotFoundException {
         int opcaoUtilizador = 0;
         do {
             System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
@@ -94,7 +103,7 @@ public class Menus {
             System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
             System.out.println("--Bem Vindo ao Menu do Cliente Cinema Grande Ecrã!--");
             System.out.println("----------------------------------------------------");
-            System.out.println("O que desejas fazer?");
+            System.out.println("-- O que deseja fazer?                            --");
             System.out.println("----------------------------------------------------");
             System.out.println("[1] Criar uma Nova Conta");
             System.out.println("[2] Consultar Cartaz Cinematográfico");
@@ -106,13 +115,14 @@ public class Menus {
             System.out.println("[0] Retornar ao Menu Principal");
             System.out.println("----------------------------------------------------");
             opcaoUtilizador = Biblioteca.lerInteiro("Introduza uma opção válida: ");
+            System.out.println("----------------------------------------------------");
 
             switch (opcaoUtilizador) {
                 case 0:
-                    System.out.println("OK!");
-                    System.out.println("Escolheu retornar ao Menu Principal...");
+                    System.out.println("OK! Escolheu retornar ao Menu Principal...");
                     System.out.println("O Menu Principal será agora reiniciado.");
-                    return;
+                    System.out.println("----------------------------------------------------");
+                    break;
                 case 1:
                     break;
                 case 2:
@@ -128,7 +138,8 @@ public class Menus {
                 case 7:
                     break;
                 default:
-                    System.out.println("Ooops! Esta opção é inválida. O Menu dos Clientes será agora reiniciado.");
+                    System.out.println("Ooops! Esta opção não é válida. O Menu dos Clientes será agora reiniciado.");
+                    System.out.println("----------------------------------------------------");
             }
         } while (opcaoUtilizador!= 0);
     }
