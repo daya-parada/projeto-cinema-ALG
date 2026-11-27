@@ -1,11 +1,10 @@
 package cinema;
-
 import java.io.FileNotFoundException;
 
 public class Menus {
 
     /**
-     * Menu Switch Case principal
+     * Menu Principal do programa
      */
     public static void mainMenu() throws FileNotFoundException {
         int opcaoUtilizador = 0;
@@ -19,34 +18,37 @@ public class Menus {
             System.out.println("----------------------------------------------------");
             System.out.println("[1] Equipa da Administração");
             System.out.println("[2] Cliente");
+            System.out.println("____________________________________________________");
             System.out.println("[0] Encerrar");
             System.out.println("----------------------------------------------------");
-            opcaoUtilizador = Biblioteca.lerInteiro("Introduza uma opção válida: ");
+            opcaoUtilizador = Biblioteca.lerInteiro("-- Introduza uma opção válida: ");
             System.out.println("----------------------------------------------------");
 
             switch (opcaoUtilizador) {
-                case 0:
+                case 0: // encerra o programa
                     System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
                     System.out.println("xxx                                              xxx");
                     System.out.println("xxx                  VOLTE SEMPRE!               xxx");
                     System.out.println("xxx                                              xxx");
                     System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
                     break;
-                case 1: //admin
-                    //solicitar login e senha
-                    Menus.adminMenu();
+                case 1: // acessa o menu do administrador
+                    Biblioteca.solicitaLogin();
                     break;
-                case 2: //cliente
+                case 2: //acessa o menu do cliente
                     Menus.clienteMenu();
                     break;
                 default:
-                    System.out.println("Ooops! Esta opção não é válida. O Menu Principal será agora reiniciado.");
-                    System.out.println("----------------------------------------------------");
+                    System.out.println("Ooops! Esta opção não é válida.");
+                    System.out.println("O Menu Principal será agora reiniciado.");
             }
         } while (opcaoUtilizador!= 0);
     }
 
-
+    /**
+     * Menu do Administrador, com acesso protegido com login e senha
+     * @throws FileNotFoundException
+     */
     public static void adminMenu() throws FileNotFoundException {
         int opcaoUtilizador = 0;
         do {
@@ -61,23 +63,25 @@ public class Menus {
             System.out.println("[2] Consultar Estatísticas Gerais de Vendas");
             System.out.println("[3] Consultar Receita por Sala");
             System.out.println("[4] Consultar Receita por Filme");
-            System.out.println("[5] Ver Top 3 Filmes de maior receita"); //fim
-            System.out.println("[6] Resetar a lotação de uma sala"); //fim
+            System.out.println("[5] Ver Top 3 Filmes de maior receita"); // deixar pro final
+            System.out.println("[6] Fazer reset da lotação de uma sala"); // deixar pro final
+            System.out.println("____________________________________________________");
             System.out.println("[0] Retornar ao Menu Principal");
             System.out.println("----------------------------------------------------");
-            opcaoUtilizador = Biblioteca.lerInteiro("Introduza uma opção válida: ");
+            opcaoUtilizador = Biblioteca.lerInteiro("-- Introduza uma opção válida: ");
             System.out.println("----------------------------------------------------");
 
             switch (opcaoUtilizador) {
-                case 0:
-                    System.out.println("OK! Escolheu retornar ao Menu Principal...");
-                    System.out.println("O Menu Principal será agora reiniciado.");
-                    System.out.println("----------------------------------------------------");
+                case 0: //encerra o menu do administrador
+                    System.out.println("Escolheu Retornar");
+                    Biblioteca.encerraMenu();
                     break;
                 case 1:
-                    Biblioteca.menuFicheiros();
+                    Biblioteca.menuListaDeFicheiros();
                     break;
                 case 2:
+                    Biblioteca.estatisticasGeraisDeVendas();
+                    Biblioteca.primaEnter(); //solicita ENTER para continuar
                     break;
                 case 3:
                     break;
@@ -89,8 +93,7 @@ public class Menus {
                     break;
             default:
                 System.out.println("Ooops! Esta opção não é válida.");
-                System.out.println("O Menu da Administração será agora reiniciado.");
-                System.out.println("----------------------------------------------------");
+                System.out.println("O Menu da Equipa de Adminstração será agora reiniciado.");
             }
         } while (opcaoUtilizador!= 0);
     }
@@ -109,19 +112,19 @@ public class Menus {
             System.out.println("[2] Consultar Cartaz Cinematográfico");
             System.out.println("[3] Pesquisar Filmes");
             System.out.println("[4] Visualizar Mapa de Acentos de uma sala");
-            System.out.println("[5] Reservar Bilhetes"); // final
+            System.out.println("[5] Reservar Bilhetes"); // deixar pro final
             System.out.println("[6] Receber Recomendação de Filmes");
             System.out.println("[7] Participar de um Quiz Cinematográfico");
+            System.out.println("____________________________________________________");
             System.out.println("[0] Retornar ao Menu Principal");
             System.out.println("----------------------------------------------------");
-            opcaoUtilizador = Biblioteca.lerInteiro("Introduza uma opção válida: ");
+            opcaoUtilizador = Biblioteca.lerInteiro("-- Introduza uma opção válida: ");
             System.out.println("----------------------------------------------------");
 
             switch (opcaoUtilizador) {
                 case 0:
-                    System.out.println("OK! Escolheu retornar ao Menu Principal...");
-                    System.out.println("O Menu Principal será agora reiniciado.");
-                    System.out.println("----------------------------------------------------");
+                    System.out.println("Escolheu Retornar");
+                    Biblioteca.encerraMenu(); //volta ao menu principal
                     break;
                 case 1:
                     break;
@@ -138,8 +141,8 @@ public class Menus {
                 case 7:
                     break;
                 default:
-                    System.out.println("Ooops! Esta opção não é válida. O Menu dos Clientes será agora reiniciado.");
-                    System.out.println("----------------------------------------------------");
+                    System.out.println("Ooops! Esta opção não é válida.");
+                    System.out.println("O Menu da Equipa do Cliente será agora reiniciado.");
             }
         } while (opcaoUtilizador!= 0);
     }
