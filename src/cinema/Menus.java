@@ -73,7 +73,7 @@ public class Menus {
             System.out.println("[3] Consultar Receita por Sala"); //feito
             System.out.println("[4] Consultar Receita por Filme"); //feito
             System.out.println("[5] Ver Top 3 Filmes de maior receita"); // EM CONSTRUCAO
-            System.out.println("[6] Fazer reset da lotação de uma sala"); // EM CONSTRUCAO
+            System.out.println("[6] Fazer reset da lotação de uma sala"); // feito
             System.out.println("____________________________________________________");
             System.out.println("[0] Retornar ao Menu Principal");
             System.out.println("----------------------------------------------------");
@@ -93,22 +93,18 @@ public class Menus {
                     Biblioteca.primaEnter();
                     break;
                 case 3:
-                    Biblioteca.consultaSala();
-                    Biblioteca.primaEnter();
+                    Biblioteca.consultaSalaReceita();
                     break;
                 case 4: //utilizar equalsIgnoreCase
                     Biblioteca.consultaFilme();
-                    Biblioteca.primaEnter();
                     break;
-                case 5: //top3
+                case 5:
                     System.out.println("______________________________________________________");
                     System.out.println("EM CONSTRUCAO");
                     Biblioteca.primaEnter();
                     break;
-                case 6: //reset
-                    System.out.println("______________________________________________________");
-                    System.out.println("EM CONSTRUCAO");
-                    Biblioteca.primaEnter();
+                case 6:
+                    Biblioteca.consultaSalaReset();
                     break;
                 default:
                     Biblioteca.mensagemMenuDefault();
@@ -158,11 +154,9 @@ public class Menus {
                     break;
                 case 3:
                     Biblioteca.consultaGenero();
-                    Biblioteca.primaEnter();
                     break;
                 case 4:
                     Biblioteca.consultaMapaAssentos();
-                    Biblioteca.primaEnter();
                     break;
                 case 5: //reservar bilhetes
                     System.out.println("______________________________________________________");

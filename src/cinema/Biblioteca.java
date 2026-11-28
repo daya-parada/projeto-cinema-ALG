@@ -44,49 +44,6 @@ public class Biblioteca {
         sc.close(); //fecha o ficheiro
     }
 
-    /**
-     * Le o ficheiro de ocupação de uma sala (Ex:Ficheiro/Sala_Mar.csv) e cria a matriz do ficheiro
-     * @param caminho localização do ficheiro da sala
-     * @param linhas filas da sala de cinema
-     * @param colunas colunas da sala de cinema
-     * @return uma matriz que mostra a ocupação da sala
-     * @throws FileNotFoundException se o ficheiro não existir
-     */
-    public static int[][] leMatrizSala(String caminho, int linhas, int colunas) throws FileNotFoundException {
-        int[][] matriz = new int[linhas][colunas];
-        Scanner sc = new Scanner(new File(caminho));
-        
-        for (int i = 0; i < linhas; i++) {
-            String[] fila = sc.nextLine().split(";");
-            for (int j = 0; j < colunas; j++) {
-                matriz[i][j] = Integer.parseInt(fila[j]);
-            }
-        }
-        sc.close();
-        return matriz;
-    }
-
-    /**
-     * Escreve a matriz de ocupação da sala no ficheiro da sala (substituindo o conteúdo anterior)
-     * @param caminho localização do ficheiro da sala
-     * @param matriz nova ocupação da sala a ser gravada
-     * @throws FileNotFoundException se o ficheiro não existir
-     */
-    public static void escreveMatrizSala(String caminho, int[][] matriz) throws FileNotFoundException {
-        PrintWriter pw = new PrintWriter(caminho); // abre o ficheiro
-
-        for (int i = 0; i < matriz.length; i++) {
-            for (int j = 0; j < matriz[i].length; j++) { // corresponde ao lugar/assento
-                pw.print(matriz[i][j]);
-
-                if (j <matriz[i].length - 1) {
-                    pw.print(";");
-                }
-            }
-            pw.println(); //muda de linha
-        }
-        pw.close(); //fecha o ficheiro
-    }
 
     /**
      * Imprime uma mensagem a ser apresentada no "case 0" dos menus e submenus switch case do programa.
@@ -112,6 +69,7 @@ public class Biblioteca {
         System.out.print("Prima ENTER para voltar ao menu ");
         input.nextLine();
     }
+
 
     /**
      * Verifica se o par login && password existem numa linha do ficheiro GrandeEcra_AdminLogin.csv
@@ -269,10 +227,10 @@ public class Biblioteca {
      */
     public static void buscaFilmeGenero(String genero) throws FileNotFoundException {
         Scanner sc = new Scanner(new File("Ficheiro/GrandeEcra_Filmes.csv"));
-        sc.nextLine();
+        sc.nextLine(); //pula o cabeçalh
 
         int contador=0;
-        while (sc.hasNextLine()) { //pula o cabeçalho
+        while (sc.hasNextLine()) {
             String linha = sc.nextLine();
             String[] filme = linha.split(";");
 
@@ -377,6 +335,146 @@ public class Biblioteca {
     }
 
     /**
+     * Cria ou substitui o conteúdo de um ficheiro (Ex Sala_Mar.csv), com uma matriz[][]
+     * @param caminho localização do ficheiro a ser alterado
+     * @param matriz matriz com a ocupacao dos lugares da sala
+     * @throws FileNotFoundException se o ficheiro não existir
+     */
+    public static void escreveMatrizSala(String caminho, int[][] matriz) throws FileNotFoundException {
+        PrintWriter pw = new PrintWriter(caminho); // abre o ficheiro
+
+        for (int i = 0; i < matriz.length; i++) {
+            for (int j = 0; j < matriz[i].length; j++) { // corresponde ao lugar/assento
+                pw.print(matriz[i][j]);
+
+                if (j <matriz[i].length - 1) {
+                    pw.print(";");
+                }
+            }
+            pw.println(); //muda de linha
+        }
+        pw.close(); //fecha o ficheiro
+    }
+
+    /**
+     * Le o ficheiro de ocupação de uma sala (Ex:Ficheiro/Sala_Mar.csv) e cria a matriz do ficheiro
+     * @param caminho localização do ficheiro da sala
+     * @param linhas filas da sala de cinema
+     * @param colunas colunas da sala de cinema
+     * @return uma matriz que mostra a ocupação da sala
+     * @throws FileNotFoundException se o ficheiro não existir
+     */
+    public static int[][] leMatrizSala(String caminho, int linhas, int colunas) throws FileNotFoundException {
+        int[][] matriz = new int[linhas][colunas];
+        Scanner sc = new Scanner(new File(caminho));
+
+        for (int i = 0; i < linhas; i++) {
+            String[] fila = sc.nextLine().split(";");
+            for (int j = 0; j < colunas; j++) {
+                matriz[i][j] = Integer.parseInt(fila[j]);
+            }
+        }
+        sc.close();
+        return matriz;
+    }
+
+    /**
+     *
+     * @throws FileNotFoundException se o ficheiro não existir
+     */
+    public static void resetSala(String caminho, String sala, int filas, int lugares) throws FileNotFoundException {
+
+        // le o ficheiro da sala
+        int[][] matriz = leMatrizSala(caminho, filas, lugares);
+
+        //conta quantos lugares ocupados existem no ficheiro
+        int contador = 0;
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < lugares; j++) {
+                if (matriz[i][j] == 1) {
+                    contador++;
+                }
+            }
+        }
+
+        //cabecalho
+        System.out.println("----------------------------------------------------");
+        System.out.println("--                    Atenção!                    --");
+        System.out.println("----------------------------------------------------");
+        System.out.println("A sala " + sala + " tem " + contador + " lugares ocupados");
+
+        //confirmacao S/N
+        System.out.println("-Tens a certeza de que deseja repor a sua ocupação?-");
+        System.out.println("____________________________________________________");
+        System.out.print("S/N ?: ");
+        String confirmacao = input.nextLine();
+        if (!confirmacao.equalsIgnoreCase("S")) {
+            System.out.println("Operação cancelada. A Sala " + sala + " não foi alterada.");
+            return;
+        }
+
+        //reescreve o matriz de ocupacao
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < lugares; j++) {
+                matriz[i][j] = 0; // reescreve tudo para 0
+            }
+        }
+
+        //reescreve o ficheiro da sala
+        escreveMatrizSala(caminho, matriz); // PrintWriter
+
+        //mensagem de confirmacao
+        System.out.println("____________________________________________________");
+        System.out.println("Está Feito!");
+        System.out.println(contador + " lugares libertados.");
+        System.out.println("Sala " + sala + ": " + (filas * lugares) + " lugares disponíveis de " + (filas * lugares) + ".");
+
+    }
+
+    /**
+     *
+     * @throws FileNotFoundException se o ficheiro não existir
+     */
+    public static void consultaSalaReset() throws FileNotFoundException {
+        int opcaoSala;
+        do {
+            System.out.println("----------------------------------------------------");
+            System.out.println("             Reset da Ocupação de Salas             ");
+            System.out.println("----------------------------------------------------");
+            System.out.println("-- Para qual Sala deseja fazer reset à ocupação? ---");
+            System.out.println("----------------------------------------------------");
+            System.out.println("[1] Sala Mar");
+            System.out.println("[2] Sala Sol");
+            System.out.println("[3] Sala Terra");
+            System.out.println("____________________________________________________");
+            System.out.println("[0] Retornar ao Menu da Equipa de Administração!");
+            System.out.println("----------------------------------------------------");
+            opcaoSala = Biblioteca.leInteiro("Introduza uma opção válida: ");
+            switch (opcaoSala) {
+                case 0:
+                    System.out.println("Escolheu Retornar");
+                    Biblioteca.encerraMenu(); //volta ao menu da administração
+                    break;
+                case 1:
+                    Biblioteca.resetSala("Ficheiro/Sala_Mar_teste.csv", "Mar", 6, 8);
+                    Biblioteca.primaEnter(); //pausa (solicita ENTER para continuar)
+                    break;
+                case 2:
+                    Biblioteca.resetSala("Ficheiro/Sala_Sol_teste.csv", "Sol", 12, 16);
+                    Biblioteca.primaEnter();
+                    break;
+                case 3:
+                    Biblioteca.resetSala("Ficheiro/Sala_Terra_teste.csv", "Terra", 10, 12);
+                    Biblioteca.primaEnter();
+                    break;
+                default:
+                    Biblioteca.mensagemMenuDefault();
+                    Biblioteca.primaEnter();
+            }
+        } while (opcaoSala != 0);
+    }
+
+    /**
      * Submenu do Menu da Equipa de Administração, que apresenta 3 opções de salas,
      * calcula e imprime o número de bilhetes vendidos e a receita total da sala escolhida.
      * A receita total é impressa atraves do método imprimeEuros.
@@ -384,7 +482,7 @@ public class Biblioteca {
      *
      * @throws FileNotFoundException se o ficheiro não existir
      */
-    public static void consultaSala() throws FileNotFoundException {
+    public static void consultaSalaReceita() throws FileNotFoundException {
         int opcaoSala;
         do {
             System.out.println("----------------------------------------------------");
@@ -577,6 +675,7 @@ public class Biblioteca {
         } while (opcaoFilme != 0); // repete o menu enquanto não optar por 0
     }
 
+
     /**
      * Solicita e imprime 1)nome, 2)telefone e 3)email ao utilizador.
      */
@@ -601,7 +700,6 @@ public class Biblioteca {
         System.out.println("Contacto: " + contacto);
         System.out.println("e-mail: " + email);
     }
-
 
     /**
      *
