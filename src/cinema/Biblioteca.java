@@ -8,94 +8,112 @@ public class Biblioteca {
 
     /**
      * Solicita repetidamente um input ao utilizador, até que seja um inteiro
-     * @param mensagem
-     * @return O numero inteiro introduzido pelo utilizador
+     * @param mensagem texto que solicita um input ao utilizador
+     * @return O número inteiro (válido) introduzido pelo utilizador
      */
     public static int lerInteiro(String mensagem) {
         System.out.print(mensagem);
-        while (!input.hasNextInt()) { //enquanto nao for numero inteiro
-            System.out.print("Ooops! Esta opção é inválida. Tente novamente! " + mensagem);
-            input.next(); // descarta o que foi escrito
+        while (!input.hasNextInt()) { //enquanto não for um número inteiro
+            System.out.print("Ooops! Esta opção não é válida. Tente outra vez!");
+            System.out.print(mensagem);
+            input.next(); // descarta o input do utilizador
         }
 
         int valor = input.nextInt();
-        input.nextLine(); // limpa o enter pra que próxima leitura não venha vazia
-        return valor; //retorna o inteiro
+        input.nextLine(); // limpa o enter para que próxima leitura não venha vazia
+        return valor;
     }
 
+    /**
+     * Pausa o programa até o utilizador carregar ENTER
+     */
     public static void primaEnter() {
-        System.out.println("----------------------------------------------------");
-        System.out.print("Prima ENTER para voltar ao menu...");
+        System.out.println("____________________________________________________");
+        System.out.print("Prima ENTER para voltar ao menu ");
         input.nextLine();
     }
 
     /**
-     * Função que imprime uma mensagem de retorno ao menu principal
+     * Imprime uma mensagem de retorno ao menu principal
      */
     public static void encerraMenu()  {
         System.out.println("Serás redirecionado ao Menu Principal...");
         System.out.println("----------------------------------------------------");
     }
 
+    /**
+     * Verifica se o par login && password existem numa linha do ficheiro GrandeEcra_AdminLogin.csv
+     * @param utilizador input login a ser introduzido pelo utilizador
+     * @param password input password a ser introduzido pelo utilizador
+     * @return true quando o par login && password correspondem a uma linha do ficheiro, false caso contrário
+     * @throws FileNotFoundException se o ficheiro não existir
+     */
+    public static boolean validaUtilizador(String utilizador, String password) throws FileNotFoundException {
+        File ficheiro = new File("Ficheiro/GrandeEcra_AdminLogin.csv"); //acessa o ficheiro
+        Scanner sc = new Scanner(ficheiro); // scanner que le o ficheiro
+
+        while (sc.hasNextLine()) { //enquanto houver linhas
+            String[] loginFicheiro = sc.nextLine().split(";"); // cria um array chamado loginFicheiro, separando os indices por ";"
+            if (loginFicheiro[0].equals(utilizador) && loginFicheiro[1].equals(password)) { // indice 0 = utilizador, indice 1 = password
+                sc.close(); // fecha o ficheiro
+                return true; // se encontrar o par, não precisa de ler outras linhas
+            }
+        }
+        sc.close(); // fecha o ficheiro
+        return false; // apenas se o if logo a cima nunca der true
+    }
+
+    /**
+     * Solicita login e password ao utilizador, e os valida através do método validaUtilizador.
+     * Se validados, abre o Menu do Administrador.
+     * Caso não validados, mostra uma mensagem, pausa e volta ao Menu Principal
+     * @throws FileNotFoundException – se o ficheiro não existir
+     */
     public static void solicitaLogin() throws FileNotFoundException {
         System.out.println("----------------------------------------------------");
         System.out.println("-- Menu restrito! Por favor, efetue o login!      --");
         System.out.println("----------------------------------------------------");
-        System.out.print("Username: ");
+        System.out.print("Login: ");
         String utilizador = input.nextLine();
         System.out.print("Password: ");
         String password = input.nextLine();
 
-        if (Biblioteca.validaUtilizador("Files/GrandeEcra_AdminLogin.csv", utilizador, password)) {
+        if (Biblioteca.validaUtilizador(utilizador, password)) {
             System.out.println("----------------- Acesso permitido! ----------------");
-            Menus.adminMenu();
+            Menus.adminMenu(); //abre o menu
         }
         else {
             System.out.println("------------------ Acesso negado! ------------------");
             System.out.println("Ooops! Login ou password incorretos.");
-            Biblioteca.primaEnter(); //solicita ENTER para continuar
+            Biblioteca.primaEnter(); //pausa (solicita ENTER para voltar ao menu)
             System.out.println("----------------------------------------------------");
         }
     }
 
-    public static void leFicheiroImprimeNaConsola(String caminho) throws FileNotFoundException {
-        File file = new File(caminho); //cria ou acessa o file
-        Scanner sc = new Scanner(file); //cria o scanner e o associa ao file
-
-        while (sc.hasNextLine()) { // enquanto houver linhas
-            String linha = sc.nextLine(); // le a linha no file
-            System.out.println(linha); // imprime a linha na consola
-        }
-        sc.close(); //fecha o file
-    }
-
-
     /**
-     *
-     * @param caminho
-     * @param utilizador
-     * @param password
-     * @return true quando o utilizador && password são iguais as do ficheiro
-     * @throws FileNotFoundException
+     * Le um ficheiro e imprime todo o seu conteúdo na consola, linha a linha,
+     * incluindo o cabeçalho.
+     * @param caminho localização do ficheiro a imprimir na consola
+     * @throws FileNotFoundException – se o ficheiro não existir
      */
-    public static boolean validaUtilizador(String caminho, String utilizador, String password) throws FileNotFoundException {
+    public static void leFicheiroImprimeNaConsola(String caminho) throws FileNotFoundException {
         File ficheiro = new File(caminho); //acessa o ficheiro
         Scanner sc = new Scanner(ficheiro); //cria o scanner e o associa ao ficheiro
 
-        while (sc.hasNextLine()) { //enquanto houver linhas
-            String[] loginFicheiro = sc.nextLine().split(";"); // cria um array chamado loginFicheiro, separando indices por ";"
-            if (loginFicheiro[0].equals(utilizador) && loginFicheiro[1].equals(password)) { //coluna0 = utilizador, coluna1 = password
-                sc.close(); //fecha o ficheiro imediatamente se true
-                return true;
-            } //basta uma vez o if true, pra que seja sempre true
+        while (sc.hasNextLine()) { // enquanto houver linhas
+            String linha = sc.nextLine(); // le uma linha no file
+            System.out.println(linha); // imprime a linha na consola
         }
         sc.close(); //fecha o ficheiro
-        return false; //apenas se o if do ciclo while acima nunca der true
     }
 
-
+    /**
+     * Submenu do Menu da Equipa de Administração, que apresenta 9 opções com os ficheiros do projeto e imprime o ficheiro escolhido.
+     * Repete até que utilizador introduza 0.
+     * @throws FileNotFoundException – se o ficheiro não existir
+     */
     public static void menuListaDeFicheiros() throws FileNotFoundException {
-        int opcaoFicheiro = 0;
+        int opcaoFicheiro;
         do {
             System.out.println("----------------------------------------------------");
             System.out.println("                 Consultar Ficheiros                ");
@@ -111,66 +129,67 @@ public class Biblioteca {
             System.out.println("[7] Sala_Mar.csv");
             System.out.println("[8] Sala_Sol.csv");
             System.out.println("[9] Sala_Terra.csv");
-            System.out.println("[0] Retornar ao Menu da Equipa de Adminstração!");
+            System.out.println("____________________________________________________");
+            System.out.println("[0] Retornar ao Menu da Equipa de Administração!");
             System.out.println("----------------------------------------------------");
             opcaoFicheiro = Biblioteca.lerInteiro("Introduza uma opção válida: ");
 
             switch (opcaoFicheiro) {
                 case 0:
-                    System.out.println("OK! Escolheu retornar ao Menu da Adminstração...");
+                    System.out.println("Escolheu Retornar");
                     System.out.println("----------------------------------------------------");
                     break;
                 case 1: //login
-                    Biblioteca.leFicheiroImprimeNaConsola("Files/GrandeEcra_AdminLogin.csv");
+                    Biblioteca.leFicheiroImprimeNaConsola("Ficheiro/GrandeEcra_AdminLogin.csv");
                     break;
                 case 2: //bilhetes
-                    Biblioteca.leFicheiroImprimeNaConsola("Files/GrandeEcra_Bilhetes.csv");
+                    Biblioteca.leFicheiroImprimeNaConsola("Ficheiro/GrandeEcra_Bilhetes.csv");
                     break;
                 case 3: //cartaz
-                    Biblioteca.leFicheiroImprimeNaConsola("Files/GrandeEcra_Cartaz.txt");
+                    Biblioteca.leFicheiroImprimeNaConsola("Ficheiro/GrandeEcra_Cartaz.txt");
                     break;
                 case 4: //copyright
-                    Biblioteca.leFicheiroImprimeNaConsola("Files/GrandeEcra_Copyright.txt");
+                    Biblioteca.leFicheiroImprimeNaConsola("Ficheiro/GrandeEcra_Copyright.txt");
                     break;
                 case 5: //filmes
-                    Biblioteca.leFicheiroImprimeNaConsola("Files/GrandeEcra_Filmes.csv");
+                    Biblioteca.leFicheiroImprimeNaConsola("Ficheiro/GrandeEcra_Filmes.csv");
                     break;
                 case 6: //quiz
-                    Biblioteca.leFicheiroImprimeNaConsola("Files/GrandeEcra_Quiz.csv");
+                    Biblioteca.leFicheiroImprimeNaConsola("Ficheiro/GrandeEcra_Quiz.csv");
                     break;
                 case 7: //salaMar
-                    Biblioteca.leFicheiroImprimeNaConsola("Files/Sala_Mar.csv");
+                    Biblioteca.leFicheiroImprimeNaConsola("Ficheiro/Sala_Mar.csv");
                     break;
                 case 8: //salaSol
-                    Biblioteca.leFicheiroImprimeNaConsola("Files/Sala_Sol.csv");
+                    Biblioteca.leFicheiroImprimeNaConsola("Ficheiro/Sala_Sol.csv");
                     break;
                 case 9: //salaTerra
-                    Biblioteca.leFicheiroImprimeNaConsola("Files/Sala_Terra.csv");
+                    Biblioteca.leFicheiroImprimeNaConsola("Ficheiro/Sala_Terra.csv");
                     break;
                 default:
                     System.out.println("Ooops! Esta opção não é válida.");
                     System.out.println("O Menu dos Ficheiros será agora reiniciado.");
             }
-            if (opcaoFicheiro >= 1 && opcaoFicheiro <= 9) { // imprime depois de imprimir um ficheiro
+            if (opcaoFicheiro >= 1 && opcaoFicheiro <= 9) { // apresenta a pausa primaEnter se já mostrou um ficheiro
                 System.out.println("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
                 System.out.println("                   Fim do Ficheiro                  ");
-                Biblioteca.primaEnter();
+                Biblioteca.primaEnter(); //solicita ENTER para voltar
             }
 
         } while (opcaoFicheiro != 0);
     }
 
     /**
-     * Função que imprime corretamente valores em euros
-     * @param mensagem
-     * @param valor
+     * Função que imprime corretamente valores em euros, sempre com 2 casa decimais
+     * @param mensagem texto que aparece antes do valor
+     * @param valor valor em euros a imprimir
      */
     public static void imprimeEuros(String mensagem, double valor) {
-        int converteParaCentimos = (int) (valor * 100 + 0.5); // converte tudo pra centimos e arredonda o valor
+        int converteParaCentimos = (int) (valor * 100 + 0.5); // converte tudo para centimos e arredonda o valor
         int euros = converteParaCentimos / 100;
         int centimos = converteParaCentimos % 100; // resto = os centimos
 
-        if (centimos < 10) { //adiciona um 0 extra na consola, aos valores que apresentam centimos menores que 10, ex: 20.05 EUR
+        if (centimos < 10) { // acrescenta o 0 nos centimos menores que 10, ex: 20.05 EUR
             System.out.println(mensagem + euros + ".0" + centimos + " EUR");
         } else {
             System.out.println(mensagem + euros + "." + centimos + " EUR");
@@ -178,12 +197,14 @@ public class Biblioteca {
     }
 
     /**
-     * Função que itera o ficheiro bilhetes.csv e calcula o total de bilhetes,
-     * a receita total e a média dos bilhetes e, em seguida os imprime na consola.
-     * @throws FileNotFoundException
+     * Le o ficheiro GrandeEcra_Bilhetes.csv, calcula e imprime na consola:
+     * o total de bilhetes vendidos, a receita total e o valor médio dos bilhetes.
+     * Caso não existam bilhetes, mostra 0 nos três.
+     * Valores em euro são impressos através do método imprimeEuros
+     * @throws FileNotFoundException – se o ficheiro não existir
      */
     public static void estatisticasGeraisDeVendas() throws FileNotFoundException {
-        File ficheiro = new File("Files/GrandeEcra_Bilhetes.csv"); //acessa o ficheiro Bilhetes
+        File ficheiro = new File("Ficheiro/GrandeEcra_Bilhetes.csv"); //acessa o ficheiro Bilhetes
         Scanner sc = new Scanner(ficheiro); //cria o scanner e o associa ao ficheiro
 
         int totalBilhetes = 0;

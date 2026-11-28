@@ -55,7 +55,7 @@ public class Menus {
             System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
             System.out.println("xxx                 Administração                xxx");
             System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
-            System.out.println("----Bem Vindo ao Menu da Equipa de Adminstração!----");
+            System.out.println("--- Bem Vindo ao Menu da Equipa de Administração!---");
             System.out.println("----------------------------------------------------");
             System.out.println("-- O que deseja fazer?                            --");
             System.out.println("----------------------------------------------------");
@@ -93,7 +93,7 @@ public class Menus {
                     break;
             default:
                 System.out.println("Ooops! Esta opção não é válida.");
-                System.out.println("O Menu da Equipa de Adminstração será agora reiniciado.");
+                System.out.println("O Menu da Equipa de Administração será agora reiniciado.");
             }
         } while (opcaoUtilizador!= 0);
     }
