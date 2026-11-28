@@ -272,8 +272,8 @@ public class Biblioteca {
         sc.nextLine();
 
         int contador=0;
-        while (sc.hasNextLine()) {
-            String linha = sc.nextLine(); //pula o cabecalho
+        while (sc.hasNextLine()) { //pula o cabeçalho
+            String linha = sc.nextLine();
             String[] filme = linha.split(";");
 
             // se pertence ao genero, imprime as informações correspondentes
@@ -295,6 +295,7 @@ public class Biblioteca {
         } else {
             System.out.println("Foram apresentados " + contador + " filmes do género " + genero);
         }
+        Biblioteca.primaEnter();
     }
 
      /**
@@ -710,6 +711,7 @@ public class Biblioteca {
         }
         int taxaOcupacao = lugaresOcupados * 100 / lugaresTotal;
 
+        System.out.println("Lotação Total: " + lugaresTotal);
         System.out.println("Lugares Ocupados: " + lugaresOcupados);
         System.out.println("Lugares Livres: " + (lugaresTotal - lugaresOcupados));
         System.out.println("Taxa de Ocupação: " + taxaOcupacao + " %");
