@@ -2,6 +2,7 @@ package cinema;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
+import java.io.PrintWriter;
 
 public class Biblioteca {
     static Scanner input = new Scanner(System.in);
@@ -12,7 +13,7 @@ public class Biblioteca {
      * @param mensagem texto que solicita um input ao utilizador
      * @return O número inteiro (válido) introduzido pelo utilizador
      */
-    public static int lerInteiro(String mensagem) {
+    public static int leInteiro(String mensagem) {
         System.out.print(mensagem);
         while (!input.hasNextInt()) { //enquanto não for um número inteiro
             System.out.print("Ooops! Esta opção não é válida. Tente outra vez!");
@@ -26,12 +27,65 @@ public class Biblioteca {
     }
 
     /**
-     * Pausa o programa até o utilizador carregar ENTER
+     * Le um ficheiro e imprime todo o seu conteúdo na consola, linha a linha,
+     * incluindo o cabeçalho.
+     *
+     * @param caminho localização do ficheiro a imprimir na consola
+     * @throws FileNotFoundException – se o ficheiro não existir
      */
-    public static void primaEnter() {
-        System.out.println("____________________________________________________");
-        System.out.print("Prima ENTER para voltar ao menu ");
-        input.nextLine();
+    public static void leFicheiroImprimeNaConsola(String caminho) throws FileNotFoundException {
+        File ficheiro = new File(caminho); //acessa o ficheiro
+        Scanner sc = new Scanner(ficheiro); //cria o scanner e o associa ao ficheiro
+
+        while (sc.hasNextLine()) { // enquanto houver linhas
+            String linha = sc.nextLine(); // le uma linha no file
+            System.out.println(linha); // imprime a linha na consola
+        }
+        sc.close(); //fecha o ficheiro
+    }
+
+    /**
+     * Le o ficheiro de ocupação de uma sala (Ex:Ficheiro/Sala_Mar.csv) e cria a matriz do ficheiro
+     * @param caminho localização do ficheiro da sala
+     * @param linhas filas da sala de cinema
+     * @param colunas colunas da sala de cinema
+     * @return uma matriz que mostra a ocupação da sala
+     * @throws FileNotFoundException se o ficheiro não existir
+     */
+    public static int[][] leMatrizSala(String caminho, int linhas, int colunas) throws FileNotFoundException {
+        int[][] matriz = new int[linhas][colunas];
+        Scanner sc = new Scanner(new File(caminho));
+        
+        for (int i = 0; i < linhas; i++) {
+            String[] fila = sc.nextLine().split(";");
+            for (int j = 0; j < colunas; j++) {
+                matriz[i][j] = Integer.parseInt(fila[j]);
+            }
+        }
+        sc.close();
+        return matriz;
+    }
+
+    /**
+     * Escreve a matriz de ocupação da sala no ficheiro da sala (substituindo o conteúdo anterior)
+     * @param caminho localização do ficheiro da sala
+     * @param matriz nova ocupação da sala a ser gravada
+     * @throws FileNotFoundException se o ficheiro não existir
+     */
+    public static void escreveMatrizSala(String caminho, int[][] matriz) throws FileNotFoundException {
+        PrintWriter pw = new PrintWriter(new File(caminho)); // abre o ficheiro
+
+        for (int i = 0; i < matriz.length; i++) {
+            for (int j = 0; j < matriz[i].length; j++) { // corresponde ao lugar/assento
+                pw.print(matriz[i][j]);
+
+                if (j <matriz[i].length - 1) {
+                    pw.print(";");
+                }
+            }
+            pw.println(); //muda de linha
+        }
+        pw.close(); //fecha o ficheiro
     }
 
     /**
@@ -40,6 +94,15 @@ public class Biblioteca {
     public static void encerraMenu() {
         System.out.println("Encerrando este menu...");
         System.out.println("----------------------------------------------------");
+    }
+
+    /**
+     * Pausa o programa até o utilizador carregar ENTER
+     */
+    public static void primaEnter() {
+        System.out.println("____________________________________________________");
+        System.out.print("Prima ENTER para voltar ao menu ");
+        input.nextLine();
     }
 
     /**
@@ -93,24 +156,6 @@ public class Biblioteca {
     }
 
     /**
-     * Le um ficheiro e imprime todo o seu conteúdo na consola, linha a linha,
-     * incluindo o cabeçalho.
-     *
-     * @param caminho localização do ficheiro a imprimir na consola
-     * @throws FileNotFoundException – se o ficheiro não existir
-     */
-    public static void leFicheiroImprimeNaConsola(String caminho) throws FileNotFoundException {
-        File ficheiro = new File(caminho); //acessa o ficheiro
-        Scanner sc = new Scanner(ficheiro); //cria o scanner e o associa ao ficheiro
-
-        while (sc.hasNextLine()) { // enquanto houver linhas
-            String linha = sc.nextLine(); // le uma linha no file
-            System.out.println(linha); // imprime a linha na consola
-        }
-        sc.close(); //fecha o ficheiro
-    }
-
-    /**
      * Função que imprime corretamente valores em euros, sempre com 2 casa decimais
      *
      * @param mensagem texto que aparece antes do valor (Ex: "Total: ")
@@ -154,7 +199,7 @@ public class Biblioteca {
             System.out.println("____________________________________________________");
             System.out.println("[0] Retornar ao Menu da Equipa de Administração!");
             System.out.println("----------------------------------------------------");
-            opcaoFicheiro = Biblioteca.lerInteiro("Introduza uma opção válida: ");
+            opcaoFicheiro = Biblioteca.leInteiro("Introduza uma opção válida: ");
 
             switch (opcaoFicheiro) {
                 case 0:
@@ -222,7 +267,7 @@ public class Biblioteca {
             System.out.println("____________________________________________________");
             System.out.println("[0] Retornar ao Menu da Equipa de Administração!");
             System.out.println("----------------------------------------------------");
-            opcaoSala = Biblioteca.lerInteiro("Introduza uma opção válida: ");
+            opcaoSala = Biblioteca.leInteiro("Introduza uma opção válida: ");
             switch (opcaoSala) {
                 case 0:
                     System.out.println("Escolheu Retornar");
@@ -251,7 +296,7 @@ public class Biblioteca {
      * Le o ficheiro GrandeEcra_Bilhetes.csv, calcula e imprime na consola:
      * o total de bilhetes vendidos, a receita total e o valor médio dos bilhetes.
      * Caso não existam bilhetes, mostra 0 nos três.
-     * Valores em euro são impressos através do método imprimeEuros
+     * Valores em euro são impressos através do método imprimeEuros().
      *
      * @throws FileNotFoundException – se o ficheiro não existir
      */
@@ -286,10 +331,10 @@ public class Biblioteca {
         Biblioteca.imprimeEuros("Valor médio por bilhete: ", mediaBilhetes);
     }
 
-
-    /**
-     * Le o ficheiro GrandeEcra_Bilhetes.csv, calcula e imprime na consola:
-     *
+    /** Le o ficheiro GrandeEcra_Bilhetes.csv, calcula e imprime na consola:
+     * O total de bilhetes vendidos e a receita total para cada sala.
+     * Caso não existam bilhetes para aquela sala, mostra 0.
+     * Valores em euro são impressos através do método imprimeEuros().
      * @param sala opção escolhida pelo utilizador no menuSala()
      * @throws FileNotFoundException se o ficheiro não existir
      */
@@ -324,7 +369,6 @@ public class Biblioteca {
 
     /**
      * Le o ficheiro GrandeEcra_Bilhetes.csv, calcula e imprime na consola:
-     *
      * @param filme input solicitado ao utilizador
      * @throws FileNotFoundException se o ficheiro não existir
      */
@@ -362,6 +406,10 @@ public class Biblioteca {
         }
     }
 
+    /**
+     *
+     * @throws FileNotFoundException se o ficheiro não existir
+     */
     public static void consultaFilme() throws FileNotFoundException {
         String tituloFilme;
         int opcaoFilme;
@@ -374,7 +422,7 @@ public class Biblioteca {
             System.out.println("[1] Buscar filme");
             System.out.println("____________________________________________________");
             System.out.println("[0] Retornar ao Menu da Equipa de Administração!");
-            opcaoFilme = Biblioteca.lerInteiro("Introduza uma opção válida: ");
+            opcaoFilme = Biblioteca.leInteiro("Introduza uma opção válida: ");
 
             switch (opcaoFilme) {
                 case 0:
@@ -397,6 +445,117 @@ public class Biblioteca {
             }
         } while (opcaoFilme != 0); // repete o menu enquanto não optar por 0
     }
+
+
+    public static void consultaMapaAssentos() throws FileNotFoundException {
+        int opcaoSala;
+        do {
+            System.out.println("----------------------------------------------------");
+            System.out.println("                  Consultar Lugares                 ");
+            System.out.println("----------------------------------------------------");
+            System.out.println("De que Sala deseja consultar os lugares?");
+            System.out.println("----------------------------------------------------");
+            System.out.println("[1] Sala Mar");
+            System.out.println("[2] Sala Sol");
+            System.out.println("[3] Sala Terra");
+            System.out.println("____________________________________________________");
+            System.out.println("[0] Retornar ao Menu de Clientes!");
+            System.out.println("----------------------------------------------------");
+            opcaoSala = Biblioteca.leInteiro("Introduza uma opção válida: ");
+            switch (opcaoSala) {
+                case 0:
+                    System.out.println("Escolheu Retornar");
+                    Biblioteca.encerraMenu(); //volta ao menu da administração
+                    break;
+                case 1:
+                    System.out.println("----------------------------------------------------");
+                    System.out.println("--------------------- SALA MAR ---------------------");
+                    Biblioteca.imprimeMapaAssentos("Ficheiro/Sala_Mar_teste.csv", 6,8);
+                    Biblioteca.primaEnter(); //pausa (solicita ENTER para continuar)
+                    break;
+                case 2:
+                    System.out.println("----------------------------------------------------");
+                    System.out.println("--------------------- SALA SOL ---------------------");
+                    Biblioteca.imprimeMapaAssentos("Ficheiro/Sala_Sol_teste.csv", 12, 16);
+                    Biblioteca.primaEnter(); //pausa (solicita ENTER para continuar)
+                    break;
+                case 3:
+                    System.out.println("----------------------------------------------------");
+                    System.out.println("--------------------- SALA TERRA -------------------");
+                    Biblioteca.imprimeMapaAssentos("Ficheiro/Sala_Terra_teste.csv", 10, 12);
+                    Biblioteca.primaEnter(); //pausa (solicita ENTER para continuar)
+                    break;
+                default:
+                    System.out.println("Ooops! Esta opção não é válida.");
+                    System.out.println("O Menu das Salas será agora reiniciado.");
+            }
+        } while (opcaoSala != 0);
+    }
+
+    /**
+     * Le um ficheiro de uma sala (Ex:Sala_Mar.csv), imprime um mapa de ocupação dos assentos com legendas.
+     * Calcula e imprime 4 fatores: 1) lotação total, 2) número de lugares livres, 3) número de lugares ocupados e
+     * 4) taxa de ocupação da sala.
+     * @param caminho localização do ficheiro da sala
+     * @param filas linhas da matriz da sala
+     * @param lugares colunas da matriz da sala
+     * @throws FileNotFoundException se o ficheiro não existir
+     */
+    public static void imprimeMapaAssentos(String caminho, int filas, int lugares) throws FileNotFoundException {
+        System.out.println("____________________________________________________");
+        System.out.println("----------------------- ECRA -----------------------");
+        System.out.println();
+
+        int [][] matrizAssentos = leMatrizSala(caminho, filas, lugares); //cria uma matriz com o ficheiro da sala
+
+        // cabeçalho numérico das colunas
+        System.out.print("  "); //margem esquerda
+        for (int j = 1; j <= lugares; j++) {
+            if (j < 10) {
+                System.out.print(" " + j + " ");
+            } else {
+                System.out.print(j + " ");
+            }
+        }
+        System.out.println();
+
+        // filas com cabeçalho em string
+        String[] letras = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "X", "Z"}; // array com a legenda das filas
+        for (int i = 0; i < filas; i++) {
+            System.out.print(letras[i] + " "); // imprime a letra legenda da fila
+            for (int j = 0; j < lugares; j++) {
+                if (matrizAssentos[i][j] == 1) {
+                    System.out.print(" X "); // substitui 1 por X
+                } else {
+                    System.out.print(" O "); // substitui 0 por O
+                }
+
+            }
+            System.out.println(); //espaço entre-filas
+        }
+
+        //legendas
+        System.out.println("____________________________________________________");
+        System.out.println("| O | Lugar Disponível           | X | Lugar Ocupado");
+        System.out.println("____________________________________________________");
+
+        //estatísticas
+        int lugaresTotal = filas * lugares;
+        int lugaresOcupados = 0;
+        for (int i = 0; i < filas; i++) { // percorre as filas
+            for (int j = 0; j < lugares; j++) { // percorre as colunas
+                if (matrizAssentos[i][j] == 1) { // 1 = ocupado
+                    lugaresOcupados++; // acrescenta
+                }
+            }
+        }
+        int taxaOcupacao = lugaresOcupados * 100 / lugaresTotal;
+
+        System.out.println("Lugares Ocupados: " + lugaresOcupados);
+        System.out.println("Lugares Livres: " + (lugaresTotal - lugaresOcupados));
+        System.out.println("Taxa de Ocupação: " + taxaOcupacao + " %");
+    }
 }
+
 
 

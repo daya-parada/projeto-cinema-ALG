@@ -6,7 +6,7 @@ public class Menus {
     /**
      * Menu Principal do programa que apresenta 2 opções:
      * Acessar o Menu da Equipa de Administração e/ou acessar o Menu de Clientes.
-     * Utiliza o método lerInteiro() para solicitar uma opção válida ao utilizador.
+     * Utiliza o método leInteiro() para solicitar uma opção válida ao utilizador.
      * Utiliza o método solicitaAutenticacao() para proteger o Menu da Equipa de
      * Administração com login e senha.
      * Repete até que o utilizador escolha 0, para encerrar o programa.
@@ -27,7 +27,7 @@ public class Menus {
             System.out.println("____________________________________________________");
             System.out.println("[0] Encerrar");
             System.out.println("----------------------------------------------------");
-            opcaoUtilizador = Biblioteca.lerInteiro("-- Introduza uma opção válida: ");
+            opcaoUtilizador = Biblioteca.leInteiro("-- Introduza uma opção válida: ");
             System.out.println("----------------------------------------------------");
 
             switch (opcaoUtilizador) {
@@ -54,7 +54,7 @@ public class Menus {
     /**
      * Menu da Equipa de Administração,
      * Protegido com login e palavra-passe através dos métodos solicitaAutenticacao() e validaLogin().
-     * Apresenta 6 opções. Utiliza o método lerInteiro() para solicitar uma opção válida ao utilizador.
+     * Apresenta 6 opções. Utiliza o método leInteiro() para solicitar uma opção válida ao utilizador.
      * Repete até que o utilizador escolha 0, que retorna ao Menu Principal.
      * @throws FileNotFoundException se o ficheiro não existir
      */
@@ -77,7 +77,7 @@ public class Menus {
             System.out.println("____________________________________________________");
             System.out.println("[0] Retornar ao Menu Principal");
             System.out.println("----------------------------------------------------");
-            opcaoUtilizador = Biblioteca.lerInteiro("-- Introduza uma opção válida: ");
+            opcaoUtilizador = Biblioteca.leInteiro("-- Introduza uma opção válida: ");
             System.out.println("----------------------------------------------------");
 
             switch (opcaoUtilizador) {
@@ -90,21 +90,21 @@ public class Menus {
                     break;
                 case 2:
                     Biblioteca.estatisticasGeraisDeVendas();
-                    Biblioteca.primaEnter(); //solicita ENTER para continuar
+                    Biblioteca.primaEnter(); // pausa (solicita ENTER para continuar)
                     break;
                 case 3:
                     Biblioteca.consultaSala();
-                    Biblioteca.primaEnter(); //solicita ENTER para continuar
+                    Biblioteca.primaEnter(); // pausa (solicita ENTER para continuar)
                     break;
                 case 4: //utilizar equalsIgnoreCase
                     Biblioteca.consultaFilme();
-                    Biblioteca.primaEnter(); //solicita ENTER para continuar
+                    Biblioteca.primaEnter(); // pausa (solicita ENTER para continuar)
                     break;
                 case 5: //top3
-                    Biblioteca.primaEnter(); //solicita ENTER para continuar
+                    Biblioteca.primaEnter(); // pausa (solicita ENTER para continuar)
                     break;
                 case 6: //reset
-                    Biblioteca.primaEnter(); //solicita ENTER para continuar
+                    Biblioteca.primaEnter(); // pausa (solicita ENTER para continuar)
                     break;
                 default:
                     System.out.println("Ooops! Esta opção não é válida.");
@@ -116,7 +116,7 @@ public class Menus {
     /**
      * Menu do Cliente
      */
-    public static void clienteMenu() {
+    public static void clienteMenu() throws FileNotFoundException {
         int opcaoUtilizador;
         do {
             System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
@@ -129,14 +129,14 @@ public class Menus {
             System.out.println("[1] Criar uma Nova Conta");
             System.out.println("[2] Consultar Cartaz Cinematográfico");
             System.out.println("[3] Pesquisar Filmes");
-            System.out.println("[4] Visualizar Mapa de Acentos de uma sala");
+            System.out.println("[4] Visualizar Mapa de Assentos de uma sala");
             System.out.println("[5] Reservar Bilhetes"); // deixar para o final
             System.out.println("[6] Receber Recomendação de Filmes");
             System.out.println("[7] Participar de um Quiz Cinematográfico");
             System.out.println("____________________________________________________");
             System.out.println("[0] Retornar ao Menu Principal");
             System.out.println("----------------------------------------------------");
-            opcaoUtilizador = Biblioteca.lerInteiro("-- Introduza uma opção válida: ");
+            opcaoUtilizador = Biblioteca.leInteiro("-- Introduza uma opção válida: ");
             System.out.println("----------------------------------------------------");
 
             switch (opcaoUtilizador) {
@@ -151,10 +151,12 @@ public class Menus {
                 case 3: //pesquisar filmes
                     break;
                 case 4: //mapa de acentos
+                    Biblioteca.consultaMapaAssentos();
+                    Biblioteca.primaEnter(); // pausa (solicita ENTER para continuar)
                     break;
                 case 5: //reservar bilhetes
                     break;
-                case 6: //
+                case 6: //mapa de assentos
                     break;
                 case 7: //recomendar filmes
                     break;
