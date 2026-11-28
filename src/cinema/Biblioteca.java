@@ -675,6 +675,80 @@ public class Biblioteca {
         } while (opcaoFilme != 0); // repete o menu enquanto não optar por 0
     }
 
+    /**
+     *
+     * @param caminho
+     * @param sala
+     * @param filas
+     * @param lugares
+     * @throws FileNotFoundException se o ficheiro não existir
+     */
+
+    public static void reservaBilhetes(String caminho, String sala, int filas, int lugares) throws FileNotFoundException {
+        System.out.println("----------------------------------------------------");
+        System.out.print("-- SALA " + sala);
+        imprimeMapaAssentos(caminho, filas, lugares);
+
+        // le o ficheiro da sala
+        int[][] matriz = leMatrizSala(caminho, filas, lugares);
+
+        // conta os lugares livres
+        int livres = 0;
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < lugares; j++) {
+                if (matriz[i][j] == 0) {
+                    livres++;
+                }
+            }
+        }
+
+        // escreve no ficheiro
+        //escreveMatrizSala(caminho, matriz);
+
+    }
+
+    /**
+     * Submenu, utiliza o metodo reservaBilhetes()
+     * @throws FileNotFoundException se o ficheiro não existir
+     */
+    public static void consultaSalaReserva() throws FileNotFoundException {
+        int opcaoSala;
+        do {
+            System.out.println("----------------------------------------------------");
+            System.out.println("                 Reservar Bilhetes                  ");
+            System.out.println("----------------------------------------------------");
+            System.out.println("-- Em que Sala deseja reservar?                   --");
+            System.out.println("----------------------------------------------------");
+            System.out.println("[1] Sala Mar");
+            System.out.println("[2] Sala Sol");
+            System.out.println("[3] Sala Terra");
+            System.out.println("____________________________________________________");
+            System.out.println("[0] Retornar ao Menu de Clientes!");
+            System.out.println("----------------------------------------------------");
+            opcaoSala = Biblioteca.leInteiro("Introduza uma opção válida: ");
+            switch (opcaoSala) {
+                case 0:
+                    System.out.println("Escolheu Retornar");
+                    Biblioteca.encerraMenu();
+                    break;
+                case 1:
+                    Biblioteca.reservaBilhetes("Ficheiro/Sala_Mar_teste.csv", "Mar", 6, 8);
+                    Biblioteca.primaEnter();
+                    break;
+                case 2:
+                    Biblioteca.reservaBilhetes("Ficheiro/Sala_Sol_teste.csv", "Sol", 12, 16);
+                    Biblioteca.primaEnter();
+                    break;
+                case 3:
+                    Biblioteca.reservaBilhetes("Ficheiro/Sala_Terra_teste.csv", "Terra", 10, 12);
+                    Biblioteca.primaEnter();
+                    break;
+                default:
+                    Biblioteca.mensagemMenuDefault();
+                    Biblioteca.primaEnter();
+            }
+        } while (opcaoSala != 0);
+    }
 
     /**
      * Solicita e imprime 1)nome, 2)telefone e 3)email ao utilizador.

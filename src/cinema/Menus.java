@@ -73,7 +73,7 @@ public class Menus {
             System.out.println("[3] Consultar Receita por Sala"); //feito
             System.out.println("[4] Consultar Receita por Filme"); //feito
             System.out.println("[5] Ver Top 3 Filmes de maior receita"); // EM CONSTRUCAO
-            System.out.println("[6] Fazer reset da lotação de uma sala"); // feito
+            System.out.println("[6] Fazer reset da lotação de uma sala"); //feito
             System.out.println("____________________________________________________");
             System.out.println("[0] Retornar ao Menu Principal");
             System.out.println("----------------------------------------------------");
@@ -158,10 +158,10 @@ public class Menus {
                 case 4:
                     Biblioteca.consultaMapaAssentos();
                     break;
-                case 5: //reservar bilhetes
+                case 5:
                     System.out.println("______________________________________________________");
                     System.out.println("EM CONSTRUCAO");
-                    Biblioteca.primaEnter();
+                    Biblioteca.consultaSalaReserva();
                     break;
                 case 6:
                     System.out.println("______________________________________________________");
