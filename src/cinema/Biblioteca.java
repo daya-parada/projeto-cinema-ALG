@@ -73,7 +73,7 @@ public class Biblioteca {
      * @throws FileNotFoundException se o ficheiro não existir
      */
     public static void escreveMatrizSala(String caminho, int[][] matriz) throws FileNotFoundException {
-        PrintWriter pw = new PrintWriter(new File(caminho)); // abre o ficheiro
+        PrintWriter pw = new PrintWriter(caminho); // abre o ficheiro
 
         for (int i = 0; i < matriz.length; i++) {
             for (int j = 0; j < matriz[i].length; j++) { // corresponde ao lugar/assento
@@ -89,7 +89,7 @@ public class Biblioteca {
     }
 
     /**
-     * Imprime uma mensagem de retorno ao menu principal
+     * Imprime uma mensagem a ser apresentada no "case 0" dos menus e submenus switch case do programa.
      */
     public static void encerraMenu() {
         System.out.println("Encerrando este menu...");
@@ -97,7 +97,15 @@ public class Biblioteca {
     }
 
     /**
-     * Pausa o programa até o utilizador carregar ENTER
+     * Imprime uma mensagem a ser apresentada no "default" dos menus e submenus switch case do programa.
+     */
+    public static void mensagemMenuDefault() {
+        System.out.println("Ooops! Esta opção não é válida.");
+        System.out.println("Tente outra vez!");
+    }
+
+    /**
+     * Pausa o programa até que o utilizador carregue ENTER
      */
     public static void primaEnter() {
         System.out.println("____________________________________________________");
@@ -136,7 +144,6 @@ public class Biblioteca {
      * @throws FileNotFoundException – se o ficheiro não existir
      */
     public static void solicitaAutenticacao() throws FileNotFoundException {
-        System.out.println("----------------------------------------------------");
         System.out.println("-- Menu restrito! Por favor, efetue o login!      --");
         System.out.println("----------------------------------------------------");
         System.out.print("Login: ");
@@ -174,9 +181,125 @@ public class Biblioteca {
     }
 
     /**
+     * Submenu do menu de clientes, que solicita o género a ser pesquisado ao utilizador
+     * e devolve o método buscaFilmeGenero(). Repete até o utilizador introduzir "0" ou "sair"
+     * @throws FileNotFoundException se o ficheiro não existir
+     */
+    public static void consultaGenero() throws FileNotFoundException {
+        String opcaoGenero;
+        do {
+            System.out.println("----------------------------------------------------");
+            System.out.println("              Buscar Filmes por Género              ");
+            System.out.println("----------------------------------------------------");
+            System.out.println("Que Género deseja consultar?");
+            System.out.println("----------------------------------------------------");
+            System.out.println("Ação");
+            System.out.println("Animação");
+            System.out.println("Aventura");
+            System.out.println("Comédia");
+            System.out.println("Drama");
+            System.out.println("Fantasia");
+            System.out.println("Ficção Científica");
+            System.out.println("Romance");
+            System.out.println("Terror");
+            System.out.println("____________________________________________________");
+            System.out.println("[0] Retornar ao Menu do Cliente!");
+            System.out.println("----------------------------------------------------");
+            System.out.print("Introduza o género: ");
+            opcaoGenero = Biblioteca.input.nextLine().toLowerCase();
+
+            switch (opcaoGenero) {
+                case "0":
+                case "sair":
+                    System.out.println("Escolheu Retornar");
+                    Biblioteca.encerraMenu();
+                    break;
+                case "acao":
+                case "ação":
+                case "acão":
+                case "açao":
+                    Biblioteca.buscaFilmeGenero("Acao");
+                    break;
+                case "animacao":
+                case "animação":
+                case "animacão":
+                case "animaçao":
+                    Biblioteca.buscaFilmeGenero("Animacao");
+                    break;
+                case "aventura":
+                    Biblioteca.buscaFilmeGenero("Aventura");
+                    break;
+                case "comedia":
+                case "comédia":
+                    Biblioteca.buscaFilmeGenero("Comedia");
+                    break;
+                case "drama":
+                    Biblioteca.buscaFilmeGenero("Drama");
+                    break;
+                case "fantasia":
+                    Biblioteca.buscaFilmeGenero("Fantasia");
+                    break;
+                case "ficcao cientifica":
+                case "ficção cientifica":
+                case "ficcão cientifica":
+                case "ficçao cientifica":
+                case "ficcao cientifíca":
+                case "ficção cientifíca":
+                case "ficcão cientifíca":
+                case "ficçao cientifíca":
+                    Biblioteca.buscaFilmeGenero("Ficcao Cientifica");
+                    break;
+                case "romance":
+                    Biblioteca.buscaFilmeGenero("Romance");
+                    break;
+                case "terror":
+                    Biblioteca.buscaFilmeGenero("Terror");
+                    break;
+                default:
+                    Biblioteca.mensagemMenuDefault();
+
+            }
+        } while (!opcaoGenero.equals("0") && !opcaoGenero.equals("sair"));
+    }
+
+    /**
+     * Le o ficheiro GrandeEcra_Filmes.csv e imprime informações de filmes filtrados por género.
+     * @param genero genero a ser escolhido pelo utilizador
+     * @throws FileNotFoundException se o ficheiro não existir
+     */
+    public static void buscaFilmeGenero(String genero) throws FileNotFoundException {
+        Scanner sc = new Scanner(new File("Ficheiro/GrandeEcra_Filmes.csv"));
+        sc.nextLine();
+
+        int contador=0;
+        while (sc.hasNextLine()) {
+            String linha = sc.nextLine(); //pula o cabecalho
+            String[] filme = linha.split(";");
+
+            // se pertence ao genero, imprime as informações correspondentes
+            if (filme[2].equalsIgnoreCase(genero)) {
+                contador++;
+                System.out.println("Título: " + filme[1]);
+                System.out.println("Realizador: " + filme[3]);
+                System.out.println("Ano: " + filme[4]);
+                System.out.println("Duração: " + filme[5] + " minutos");
+                System.out.println("Idade mínima: " + filme[6] + " | Classificação: " + filme[7]);
+                System.out.println();
+                System.out.println("----------------------------------------------------");
+            }
+        }
+        sc.close();
+
+        if (contador == 0) {
+            System.out.println("Não foram encontrados filmes do género " + genero + ".");
+        } else {
+            System.out.println("Foram apresentados " + contador + " filmes do género " + genero);
+        }
+    }
+
+     /**
      * Submenu do Menu da Equipa de Administração, que apresenta 9 opções com os ficheiros do projeto e imprime o ficheiro escolhido.
      * Repete até que utilizador introduza 0.
-     *
      * @throws FileNotFoundException se o ficheiro não existir
      */
     public static void consultaFicheiros() throws FileNotFoundException {
@@ -200,6 +323,12 @@ public class Biblioteca {
             System.out.println("[0] Retornar ao Menu da Equipa de Administração!");
             System.out.println("----------------------------------------------------");
             opcaoFicheiro = Biblioteca.leInteiro("Introduza uma opção válida: ");
+
+            if (opcaoFicheiro !=0) { // cabecalho do ficheiro
+                System.out.println("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
+                System.out.println("                  Início do Ficheiro                ");
+                System.out.println("____________________________________________________");
+            }
 
             switch (opcaoFicheiro) {
                 case 0:
@@ -234,14 +363,15 @@ public class Biblioteca {
                     Biblioteca.leFicheiroImprimeNaConsola("Ficheiro/Sala_Terra.csv");
                     break;
                 default:
-                    System.out.println("Ooops! Esta opção não é válida.");
-                    System.out.println("O Menu dos Ficheiros será agora reiniciado.");
+                    Biblioteca.mensagemMenuDefault();
+
             }
-            if (opcaoFicheiro >= 1 && opcaoFicheiro <= 9) { // apresenta a pausa primaEnter se já mostrou um ficheiro, e antes de encerrar o menu
+            if (opcaoFicheiro >= 1 && opcaoFicheiro <= 9) { // imprime rodapé, se a opcao foi valida
                 System.out.println("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
                 System.out.println("                   Fim do Ficheiro                  ");
-                Biblioteca.primaEnter(); //solicita ENTER para voltar
+                Biblioteca.primaEnter();
             }
+
         } while (opcaoFicheiro != 0);
     }
 
@@ -286,8 +416,8 @@ public class Biblioteca {
                     Biblioteca.primaEnter(); //pausa (solicita ENTER para continuar)
                     break;
                 default:
-                    System.out.println("Ooops! Esta opção não é válida.");
-                    System.out.println("O Menu das Salas será agora reiniciado.");
+                    Biblioteca.mensagemMenuDefault();
+                    Biblioteca.primaEnter(); //pausa (solicita ENTER para continuar)
             }
         } while (opcaoSala != 0);
     }
@@ -440,13 +570,42 @@ public class Biblioteca {
                     Biblioteca.primaEnter(); //pausa (solicita ENTER para continuar)
                     break;
                 default:
-                    System.out.println("Ooops! Esta opção não é válida.");
-                    System.out.println("Tente novamente.");
+                    Biblioteca.mensagemMenuDefault();
+                    Biblioteca.primaEnter(); //pausa (solicita ENTER para continuar)
             }
         } while (opcaoFilme != 0); // repete o menu enquanto não optar por 0
     }
 
+    /**
+     * Solicita e imprime 1)nome, 2)telefone e 3)email ao utilizador.
+     */
+    public static void novoRegisto() {
+        System.out.println("----------------------------------------------------");
+        System.out.println("                   Novo Registo                     ");
+        System.out.println("----------------------------------------------------");
+        System.out.println("-- Bem vindo!                                     --");
+        System.out.println("Por favor, introduza a seguir as suas informações");
 
+        System.out.print("Nome: ");
+        String nome = input.nextLine();
+
+        System.out.print("Contacto telefónico: ");
+        String contacto = input.nextLine();
+
+        System.out.print("e-mail: ");
+        String email = input.nextLine();
+        System.out.println("____________________________________________________");
+        System.out.println("Suas informações foram registadas com sucesso!");
+        System.out.println("Nome: " + nome);
+        System.out.println("Contacto: " + contacto);
+        System.out.println("e-mail: " + email);
+    }
+
+
+    /**
+     *
+     * @throws FileNotFoundException se o ficheiro não existir
+     */
     public static void consultaMapaAssentos() throws FileNotFoundException {
         int opcaoSala;
         do {
@@ -486,8 +645,8 @@ public class Biblioteca {
                     Biblioteca.primaEnter(); //pausa (solicita ENTER para continuar)
                     break;
                 default:
-                    System.out.println("Ooops! Esta opção não é válida.");
-                    System.out.println("O Menu das Salas será agora reiniciado.");
+                    Biblioteca.mensagemMenuDefault();
+                    Biblioteca.primaEnter(); //pausa (solicita ENTER para continuar)
             }
         } while (opcaoSala != 0);
     }

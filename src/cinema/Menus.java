@@ -45,8 +45,8 @@ public class Menus {
                     Menus.clienteMenu();
                     break;
                 default:
-                    System.out.println("Ooops! Esta opção não é válida.");
-                    System.out.println("O Menu Principal será agora reiniciado.");
+                    Biblioteca.mensagemMenuDefault();
+                    Biblioteca.primaEnter(); //pausa (solicita ENTER para continuar)
             }
         } while (opcaoUtilizador!= 0);
     }
@@ -68,12 +68,12 @@ public class Menus {
             System.out.println("----------------------------------------------------");
             System.out.println("-- O que deseja fazer?                            --");
             System.out.println("----------------------------------------------------");
-            System.out.println("[1] Consultar Ficheiros");
-            System.out.println("[2] Consultar Estatísticas Gerais de Vendas");
-            System.out.println("[3] Consultar Receita por Sala");
-            System.out.println("[4] Consultar Receita por Filme");
-            System.out.println("[5] Ver Top 3 Filmes de maior receita"); // deixar para o final
-            System.out.println("[6] Fazer reset da lotação de uma sala"); // deixar para o final
+            System.out.println("[1] Consultar Ficheiros"); //feito
+            System.out.println("[2] Consultar Estatísticas Gerais de Vendas"); //feito
+            System.out.println("[3] Consultar Receita por Sala"); //feito
+            System.out.println("[4] Consultar Receita por Filme"); //feito
+            System.out.println("[5] Ver Top 3 Filmes de maior receita"); // EM CONSTRUCAO
+            System.out.println("[6] Fazer reset da lotação de uma sala"); // EM CONSTRUCAO
             System.out.println("____________________________________________________");
             System.out.println("[0] Retornar ao Menu Principal");
             System.out.println("----------------------------------------------------");
@@ -90,25 +90,29 @@ public class Menus {
                     break;
                 case 2:
                     Biblioteca.estatisticasGeraisDeVendas();
-                    Biblioteca.primaEnter(); // pausa (solicita ENTER para continuar)
+                    Biblioteca.primaEnter();
                     break;
                 case 3:
                     Biblioteca.consultaSala();
-                    Biblioteca.primaEnter(); // pausa (solicita ENTER para continuar)
+                    Biblioteca.primaEnter();
                     break;
                 case 4: //utilizar equalsIgnoreCase
                     Biblioteca.consultaFilme();
-                    Biblioteca.primaEnter(); // pausa (solicita ENTER para continuar)
+                    Biblioteca.primaEnter();
                     break;
                 case 5: //top3
-                    Biblioteca.primaEnter(); // pausa (solicita ENTER para continuar)
+                    System.out.println("______________________________________________________");
+                    System.out.println("EM CONSTRUCAO");
+                    Biblioteca.primaEnter();
                     break;
                 case 6: //reset
-                    Biblioteca.primaEnter(); // pausa (solicita ENTER para continuar)
+                    System.out.println("______________________________________________________");
+                    System.out.println("EM CONSTRUCAO");
+                    Biblioteca.primaEnter();
                     break;
                 default:
-                    System.out.println("Ooops! Esta opção não é válida.");
-                    System.out.println("O Menu da Equipa de Administração será agora reiniciado.");
+                    Biblioteca.mensagemMenuDefault();
+                    Biblioteca.primaEnter();
             }
         } while (opcaoUtilizador!= 0);
     }
@@ -126,13 +130,13 @@ public class Menus {
             System.out.println("----------------------------------------------------");
             System.out.println("-- O que deseja fazer?                            --");
             System.out.println("----------------------------------------------------");
-            System.out.println("[1] Criar uma Nova Conta");
-            System.out.println("[2] Consultar Cartaz Cinematográfico");
-            System.out.println("[3] Pesquisar Filmes");
-            System.out.println("[4] Visualizar Mapa de Assentos de uma sala");
-            System.out.println("[5] Reservar Bilhetes"); // deixar para o final
-            System.out.println("[6] Receber Recomendação de Filmes");
-            System.out.println("[7] Participar de um Quiz Cinematográfico");
+            System.out.println("[1] Criar uma Nova Conta"); //feito
+            System.out.println("[2] Consultar Cartaz Cinematográfico"); //feito
+            System.out.println("[3] Pesquisar Filmes"); //feito
+            System.out.println("[4] Visualizar Mapa de Assentos de uma sala"); //feito
+            System.out.println("[5] Reservar Bilhetes"); // EM CONSTRUCAO
+            System.out.println("[6] Receber Recomendação de Filmes"); // EM CONSTRUCAO
+            System.out.println("[7] Participar de um Quiz Cinematográfico"); // EM CONSTRUCAO
             System.out.println("____________________________________________________");
             System.out.println("[0] Retornar ao Menu Principal");
             System.out.println("----------------------------------------------------");
@@ -144,25 +148,40 @@ public class Menus {
                     System.out.println("Escolheu Retornar");
                     Biblioteca.encerraMenu(); //volta ao menu principal
                     break;
-                case 1: //nova conta
-                    break;
-                case 2: //cartaz
-                    break;
-                case 3: //pesquisar filmes
-                    break;
-                case 4: //mapa de acentos
-                    Biblioteca.consultaMapaAssentos();
+                case 1:
+                    Biblioteca.novoRegisto();
                     Biblioteca.primaEnter(); // pausa (solicita ENTER para continuar)
                     break;
+                case 2:
+                    Biblioteca.leFicheiroImprimeNaConsola("Ficheiro/GrandeEcra_Cartaz.txt");
+                    Biblioteca.primaEnter();
+                    break;
+                case 3:
+                    Biblioteca.consultaGenero();
+                    Biblioteca.primaEnter();
+                    break;
+                case 4:
+                    Biblioteca.consultaMapaAssentos();
+                    Biblioteca.primaEnter();
+                    break;
                 case 5: //reservar bilhetes
+                    System.out.println("______________________________________________________");
+                    System.out.println("EM CONSTRUCAO");
+                    Biblioteca.primaEnter();
                     break;
-                case 6: //mapa de assentos
+                case 6:
+                    System.out.println("______________________________________________________");
+                    System.out.println("EM CONSTRUCAO");
+                    Biblioteca.primaEnter();
                     break;
-                case 7: //recomendar filmes
+                case 7:
+                    System.out.println("______________________________________________________");
+                    System.out.println("EM CONSTRUCAO");
+                    Biblioteca.primaEnter();
                     break;
                 default:
-                    System.out.println("Ooops! Esta opção não é válida.");
-                    System.out.println("O Menu da Equipa do Cliente será agora reiniciado.");
+                    Biblioteca.mensagemMenuDefault();
+                    Biblioteca.primaEnter();
             }
         } while (opcaoUtilizador!= 0);
     }
