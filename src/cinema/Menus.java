@@ -4,10 +4,16 @@ import java.io.FileNotFoundException;
 public class Menus {
 
     /**
-     * Menu Principal do programa
+     * Menu Principal do programa que apresenta 2 opções:
+     * Acessar o Menu da Equipa de Administração e/ou acessar o Menu de Clientes.
+     * Utiliza o método lerInteiro() para solicitar uma opção válida ao utilizador.
+     * Utiliza o método solicitaAutenticacao() para proteger o Menu da Equipa de
+     * Administração com login e senha.
+     * Repete até que o utilizador escolha 0, para encerrar o programa.
+     * @throws FileNotFoundException se o ficheiro não existir.
      */
     public static void mainMenu() throws FileNotFoundException {
-        int opcaoUtilizador = 0;
+        int opcaoUtilizador;
         do {
             System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
             System.out.println("xxx                  Grande Ecrã                 xxx");
@@ -32,10 +38,10 @@ public class Menus {
                     System.out.println("xxx                                              xxx");
                     System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
                     break;
-                case 1: // acessa o menu do administrador
-                    Biblioteca.solicitaLogin();
+                case 1: // menu da equipa de administração
+                    Biblioteca.solicitaAutenticacao();
                     break;
-                case 2: //acessa o menu do cliente
+                case 2: // menu do cliente
                     Menus.clienteMenu();
                     break;
                 default:
@@ -46,11 +52,14 @@ public class Menus {
     }
 
     /**
-     * Menu do Administrador, com acesso protegido com login e senha
-     * @throws FileNotFoundException
+     * Menu da Equipa de Administração,
+     * Protegido com login e palavra-passe através dos métodos solicitaAutenticacao() e validaLogin().
+     * Apresenta 6 opções. Utiliza o método lerInteiro() para solicitar uma opção válida ao utilizador.
+     * Repete até que o utilizador escolha 0, que retorna ao Menu Principal.
+     * @throws FileNotFoundException se o ficheiro não existir
      */
     public static void adminMenu() throws FileNotFoundException {
-        int opcaoUtilizador = 0;
+        int opcaoUtilizador;
         do {
             System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
             System.out.println("xxx                 Administração                xxx");
@@ -63,8 +72,8 @@ public class Menus {
             System.out.println("[2] Consultar Estatísticas Gerais de Vendas");
             System.out.println("[3] Consultar Receita por Sala");
             System.out.println("[4] Consultar Receita por Filme");
-            System.out.println("[5] Ver Top 3 Filmes de maior receita"); // deixar pro final
-            System.out.println("[6] Fazer reset da lotação de uma sala"); // deixar pro final
+            System.out.println("[5] Ver Top 3 Filmes de maior receita"); // deixar para o final
+            System.out.println("[6] Fazer reset da lotação de uma sala"); // deixar para o final
             System.out.println("____________________________________________________");
             System.out.println("[0] Retornar ao Menu Principal");
             System.out.println("----------------------------------------------------");
@@ -72,34 +81,43 @@ public class Menus {
             System.out.println("----------------------------------------------------");
 
             switch (opcaoUtilizador) {
-                case 0: //encerra o menu do administrador
+                case 0:
                     System.out.println("Escolheu Retornar");
                     Biblioteca.encerraMenu();
                     break;
                 case 1:
-                    Biblioteca.menuListaDeFicheiros();
+                    Biblioteca.consultaFicheiros();
                     break;
                 case 2:
                     Biblioteca.estatisticasGeraisDeVendas();
                     Biblioteca.primaEnter(); //solicita ENTER para continuar
                     break;
                 case 3:
+                    Biblioteca.consultaSala();
+                    Biblioteca.primaEnter(); //solicita ENTER para continuar
                     break;
-                case 4:
+                case 4: //utilizar equalsIgnoreCase
+                    Biblioteca.consultaFilme();
+                    Biblioteca.primaEnter(); //solicita ENTER para continuar
                     break;
-                case 5:
+                case 5: //top3
+                    Biblioteca.primaEnter(); //solicita ENTER para continuar
                     break;
-                case 6:
+                case 6: //reset
+                    Biblioteca.primaEnter(); //solicita ENTER para continuar
                     break;
-            default:
-                System.out.println("Ooops! Esta opção não é válida.");
-                System.out.println("O Menu da Equipa de Administração será agora reiniciado.");
+                default:
+                    System.out.println("Ooops! Esta opção não é válida.");
+                    System.out.println("O Menu da Equipa de Administração será agora reiniciado.");
             }
         } while (opcaoUtilizador!= 0);
     }
 
-    public static void clienteMenu() throws FileNotFoundException {
-        int opcaoUtilizador = 0;
+    /**
+     * Menu do Cliente
+     */
+    public static void clienteMenu() {
+        int opcaoUtilizador;
         do {
             System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
             System.out.println("xxx                    Cliente                   xxx");
@@ -112,7 +130,7 @@ public class Menus {
             System.out.println("[2] Consultar Cartaz Cinematográfico");
             System.out.println("[3] Pesquisar Filmes");
             System.out.println("[4] Visualizar Mapa de Acentos de uma sala");
-            System.out.println("[5] Reservar Bilhetes"); // deixar pro final
+            System.out.println("[5] Reservar Bilhetes"); // deixar para o final
             System.out.println("[6] Receber Recomendação de Filmes");
             System.out.println("[7] Participar de um Quiz Cinematográfico");
             System.out.println("____________________________________________________");
@@ -126,19 +144,19 @@ public class Menus {
                     System.out.println("Escolheu Retornar");
                     Biblioteca.encerraMenu(); //volta ao menu principal
                     break;
-                case 1:
+                case 1: //nova conta
                     break;
-                case 2:
+                case 2: //cartaz
                     break;
-                case 3:
+                case 3: //pesquisar filmes
                     break;
-                case 4:
+                case 4: //mapa de acentos
                     break;
-                case 5:
+                case 5: //reservar bilhetes
                     break;
-                case 6:
+                case 6: //
                     break;
-                case 7:
+                case 7: //recomendar filmes
                     break;
                 default:
                     System.out.println("Ooops! Esta opção não é válida.");
