@@ -641,6 +641,111 @@ public class Biblioteca {
         }
     }
 
+    public static void recomendaFilme() throws FileNotFoundException {
+        //nao mostra filme se idade < idade minima do filme
+        //30pontos se genero
+        //20pontos se duracao <= tempo disponivel
+        //10pontos se anoFilme >= ano que utilizador informou
+        //20pontos se classificacao >=8
+        //10pontos se classificacao >=9
+
+        System.out.println("____________________________________________________");
+        System.out.println("--    Temos as melhores recomendações para si!    --");
+        System.out.println("--     Precisamos de mais algumas informações     --");
+        System.out.println("Por favor, introduza a seguir...");
+        int idadeInformada = leInteiro("Idade: ");
+        System.out.print("Género: ");
+        String generoPreferido = input.nextLine();
+        int tempoDisponivel = leInteiro("Tempo disponível (em minutos) para assistir: ");
+        int anoMinimo = leInteiro("Ano mínimo de lançamento do filme: ");
+
+
+        // conta quantos filmes existem no ficheiro Filmes.csv
+        Scanner sc = new Scanner(new File("Ficheiro/GrandeEcra_Filmes.csv"));
+        sc.nextLine(); // salta o cabeçalho
+        int totalFilmes = 0;
+        while (sc.hasNextLine()) { //calcula quantas linhas o ficheiro tem
+            sc.nextLine();
+            totalFilmes++;
+        }
+        sc.close();
+
+        //cria os Arrays com o mesmo tamanho do numero total de filmes
+        String[] titulo = new String[totalFilmes];
+        String[] genero = new String[totalFilmes]; //indice 2
+        int[] duracao = new int[totalFilmes]; //indice 5
+        double[] classificacao = new double[totalFilmes]; //indice 7
+        int[] pontos = new int[totalFilmes];
+
+        sc = new Scanner(new File("Ficheiro/GrandeEcra_Filmes.csv"));
+        sc.nextLine(); // salta o cabeçalho
+
+        for (int i = 0; i < totalFilmes; i++) {
+            String[] filme = sc.nextLine().split(";");
+
+            //guarda no array
+            titulo[i] = filme[1];
+            genero[i] = filme[2];
+            duracao[i] = Integer.parseInt(filme[5]);
+            classificacao[i] = Double.parseDouble(filme[7]);
+
+            //le (nao precisa guardar em array)
+            int anoFilme = Integer.parseInt(filme[4]);
+            int idadeMinima = Integer.parseInt(filme[6]);
+
+            //PONTOS
+            if (idadeInformada < idadeMinima) { //exclui se idade < idade minima do filme
+                pontos[i] = -1;
+            } else { // adiciona pontos
+                if (genero[i].equalsIgnoreCase(generoPreferido)) {
+                    pontos[i] += 30;
+                }
+                if (duracao[i] <= tempoDisponivel) {
+                    pontos[i] += 20;
+                }
+                if (anoFilme >= anoMinimo) {
+                    pontos[i] += 10;
+                }
+                if (classificacao[i] >= 8) {
+                    pontos[i] += 20;
+                }
+                if (classificacao[i] >= 9) {
+                    pontos[i] += 10;
+                }
+            }
+        }
+        sc.close(); //guarda e fecha o ficheiro
+
+        //Top 3 recomendacoes
+        System.out.println("____________________________________________________________");
+        System.out.println("posição | título | género | duração | classificação | pontos");
+        for (int posicao = 1; posicao <= 3; posicao++) { //ciclo de 1 a 3 na posicao do top3. i=posicao no ranking
+            int primeiroLugar = -1; // posição neutra. Explicação: o ranking vai de 0 a totalFilmes, por isso "-1" define uma posicao limpa/neutra/vazia.
+
+            for (int j = 0; j < totalFilmes; j++) { // passa por toda a lista de filmes
+                if (pontos[j] >= 0) { // só filmes não excluídos
+                    if (primeiroLugar == -1 || pontos[j] > pontos[primeiroLugar]) {
+                        primeiroLugar = j; // tem mais pontos
+                    } else if (pontos[j] == pontos[primeiroLugar] && classificacao[j] > classificacao[primeiroLugar]) {
+                        primeiroLugar = j; // empate: maior classificação
+                    }
+                }
+            }
+
+            //quando não houver recomendações
+            if (primeiroLugar == -1) { //quando a melhor posicao no raking nao for mais neutra
+                if (posicao == 1) { // se for 1, entao nao ha nenhum filme
+                    System.out.println("Lamentamos, não temos recomendações para si.");
+                    System.out.println("____________________________________________________");
+                }
+                break;
+            }
+
+            //imprime TOP3 recomendacoes
+            System.out.println(posicao + "º lugar: " + titulo[primeiroLugar] + " | " + genero[primeiroLugar] + " | " + duracao[primeiroLugar] + " min | " + classificacao[primeiroLugar] + " | " + pontos[primeiroLugar] + " pontos");
+            pontos[primeiroLugar]= -1; //remove o primeiro lugar do ciclo
+        }
+    }
 }
 
 

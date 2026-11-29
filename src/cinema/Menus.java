@@ -129,7 +129,7 @@ public class Menus {
             System.out.println("[3] Buscar Filmes por Género"); //feito
             System.out.println("[4] Visualizar Mapa de Assentos de uma sala"); //feito
             System.out.println("[5] Reservar Bilhetes"); //feito
-            System.out.println("[6] Receber Recomendação de Filmes"); // EM CONSTRUCAO
+            System.out.println("[6] Receber Recomendação de Filmes"); //feito
             System.out.println("[7] Participar de um Quiz Cinematográfico"); // EM CONSTRUCAO
             System.out.println("____________________________________________________");
             System.out.println("[0] Retornar ao Menu Principal");
@@ -160,8 +160,7 @@ public class Menus {
                     consultaSalaReservaMenu(); //submenu
                     break;
                 case 6:
-                    System.out.println("______________________________________________________");
-                    System.out.println("EM CONSTRUCAO");
+                    recomendaFilme();
                     primaEnter();
                     break;
                 case 7:
