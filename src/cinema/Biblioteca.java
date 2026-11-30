@@ -842,7 +842,6 @@ public class Biblioteca {
         System.out.println("Respostas erradas: " + erradas);
         System.out.println("Percentagem de sucesso: "+ percentagem);
         System.out.println("Classificação: " + classificacao);
-
     }
 }
 
