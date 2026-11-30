@@ -589,7 +589,7 @@ public class Menus {
             System.out.println("--                Quiz Cinematográfico                --");
             System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
             System.out.println("________________________________________________________");
-            System.out.println(" (>'')> Escolha o quizz!      --");
+            System.out.println(" (>'')> Escolha o quiz!                               --");
             System.out.println("--------------------------------------------------------");
             System.out.println("[1] Curta-Metragem (5 perguntas)");
             System.out.println("[2] Longa-Metragem (10 perguntas)");
