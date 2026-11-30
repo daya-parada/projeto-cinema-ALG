@@ -1,8 +1,10 @@
 package cinema;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.sql.SQLOutput;
 import java.util.Scanner;
 import java.io.PrintWriter;
+import java.util.Random;
 
 public class Biblioteca {
     static Scanner input = new Scanner(System.in);
@@ -49,7 +51,7 @@ public class Biblioteca {
      */
     public static void encerraMenu() {
         System.out.println("Encerrando este menu...");
-        System.out.println("----------------------------------------------------");
+        System.out.println("--------------------------------------------------------");
     }
 
     /**
@@ -64,7 +66,7 @@ public class Biblioteca {
      * Pausa o programa até que o utilizador carregue ENTER
      */
     public static void primaEnter() {
-        System.out.println("____________________________________________________");
+        System.out.println("________________________________________________________");
         System.out.print("Prima ENTER para voltar ao menu ");
         input.nextLine();
     }
@@ -100,21 +102,21 @@ public class Biblioteca {
      * @throws FileNotFoundException – se o ficheiro não existir
      */
     public static void solicitaAutenticacao() throws FileNotFoundException {
-        System.out.println("-- Menu restrito! Por favor, efetue o login!      --");
-        System.out.println("----------------------------------------------------");
+        System.out.println("--   ( ͡• _•)  RESTRITO! Por favor, efetue o login!    --");
+        System.out.println("⌀ ----- ⌀ ----- ⌀ ----- ⌀ ----- ⌀ ----- ⌀ ----- ⌀ ----- ⌀");
         System.out.print("Login: ");
         String utilizador = input.nextLine();
         System.out.print("Password: ");
         String password = input.nextLine();
 
         if (validaLoginPassword(utilizador, password)) {
-            System.out.println("----------------- Acesso permitido! ----------------");
+            System.out.println("-------------   (>^_^)> ACESSO CONCEDIDO!   ------------");
             Menus.adminMenu(); //abre o menu
         } else {
-            System.out.println("------------------ Acesso negado! ------------------");
+            System.out.println("⌀ ---- ⌀ ---- ⌀   Q('.'Q) ACESSO NEGADO! ⌀ ---- ⌀ ---- ⌀");
             System.out.println("Ooops! Login ou password incorretos.");
             primaEnter(); //pausa (solicita ENTER para voltar ao menu)
-            System.out.println("----------------------------------------------------");
+            System.out.println("--------------------------------------------------------");
         }
     }
 
@@ -180,7 +182,7 @@ public class Biblioteca {
                 System.out.println("Duração: " + filme[5] + " minutos");
                 System.out.println("Idade mínima: " + filme[6] + " | Classificação: " + filme[7]);
                 System.out.println();
-                System.out.println("----------------------------------------------------");
+                System.out.println("--------------------------------------------------------");
             }
         }
         sc.close();
@@ -253,18 +255,22 @@ public class Biblioteca {
         int lugarOcupado = contaLugaresOcupados(matrizAssentos);
 
         //cabecalho
-        System.out.println("----------------------------------------------------");
-        System.out.println("--                    Atenção!                    --");
-        System.out.println("----------------------------------------------------");
+        System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+        System.out.println("--                     ⚠ Atenção!                     --");
+        System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+        System.out.println("________________________________________________________");
         System.out.println("A sala " + sala + " tem " + lugarOcupado + " lugares ocupados");
 
         //confirmacao S/N
-        System.out.println("-Tens a certeza de que deseja repor a sua ocupação?-");
-        System.out.println("____________________________________________________");
+        System.out.println(" (>^_^)> Tens a certeza de que deseja repor a ocupação? ");
+        System.out.println("________________________________________________________");
         System.out.print("S/N ?: ");
         String confirmacao = input.nextLine();
         if (!confirmacao.equalsIgnoreCase("S")) {
-            System.out.println("Operação cancelada. A Sala " + sala + " não foi alterada.");
+            System.out.println("________________________________________________________");
+            System.out.println("--            v(-'.'-)v  Operação Anulada.            --");
+            System.out.println("-- A Sala " + sala + " não foi alterada.");
+            System.out.println("________________________________________________________");
             return;
         }
 
@@ -279,8 +285,8 @@ public class Biblioteca {
         escreveMatrizSala(caminho, matrizAssentos);
 
         //mensagem de confirmação
-        System.out.println("____________________________________________________");
-        System.out.println("Está Feito!");
+        System.out.println("________________________________________________________");
+        System.out.println("--           ^(^.^)^  Operação Concluída.             --");
         System.out.println(lugarOcupado + " lugares libertados.");
         System.out.println("Sala " + sala + ": " + (fila * lugar) + " lugares disponíveis de " + (fila * lugar) + ".");
 
@@ -357,7 +363,7 @@ public class Biblioteca {
         sc.close();
 
         //imprime resultados
-        System.out.println("____________________________________________________");
+        System.out.println("________________________________________________________");
         System.out.println("Estatísticas de Vendas da Sala " + sala + ": ");
         System.out.println("Vendidos: " + bilhetesSala + " bilhetes");
         imprimeEuros("Receita total: ", receitaSala);
@@ -393,7 +399,7 @@ public class Biblioteca {
         sc.close();
 
         //imprime os resultados
-        System.out.println("____________________________________________________");
+        System.out.println("________________________________________________________");
         if (bilhetesFilme == 0) { // informa caso nenhuma venda tenha sido feita
             System.out.println("Não existe registo de vendas para este filme");
         } else {
@@ -412,7 +418,7 @@ public class Biblioteca {
      * @throws FileNotFoundException se o ficheiro não existir
      */
     public static void reservaBilhetes(String caminho, String sala, int fila, int lugar) throws FileNotFoundException {
-        System.out.println("----------------------------------------------------");
+        System.out.println("--------------------------------------------------------");
         System.out.println("-- SALA " + sala);
         System.out.println();
 
@@ -439,7 +445,7 @@ public class Biblioteca {
             System.out.println("Ooops! Esta opção não é válida. Tente outra vez!");
             System.out.println("Escolha entre 1 e " + lugaresLivres + " para reservar.");
             System.out.println("Escolha 0 para cancelar.");
-            System.out.println("____________________________________________________");
+            System.out.println("________________________________________________________");
             System.out.println("Quantos bilhetes deseja reservar?");
             bilhetesQuantidade = leInteiro("Introduza um número: ");
         }
@@ -488,7 +494,7 @@ public class Biblioteca {
         escreveMatrizSala(caminho, matrizSala);
 
         //imprime confirmação
-        System.out.println("____________________________________________________");
+        System.out.println("________________________________________________________");
         System.out.println("Reserva confirmada!");
         System.out.println("Foram reservado(s) " + bilhetesQuantidade + " bilhete(s) para a Sala " + sala);
         System.out.println("Lugar(s) Reservado(s): " + lugarReservado);
@@ -498,10 +504,10 @@ public class Biblioteca {
      * Solicita e imprime 1)nome, 2)telefone e 3)email ao utilizador.
      */
     public static void novoRegisto() {
-        System.out.println("----------------------------------------------------");
-        System.out.println("                   Novo Registo                     ");
-        System.out.println("----------------------------------------------------");
-        System.out.println("-- Bem vindo!                                     --");
+        System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+        System.out.println("--                    Novo Registo                    --");
+        System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+        System.out.println(" (>^_^)> Bem vindo!                                   --");
         System.out.println("Por favor, introduza a seguir as suas informações");
 
         System.out.print("Nome: ");
@@ -512,11 +518,11 @@ public class Biblioteca {
 
         System.out.print("e-mail: ");
         String email = input.nextLine();
-        System.out.println("____________________________________________________");
-        System.out.println("Suas informações foram registadas com sucesso!");
-        System.out.println("Nome: " + nome);
-        System.out.println("Contacto: " + contacto);
-        System.out.println("e-mail: " + email);
+        System.out.println("________________________________________________________");
+        System.out.println(" <(^.^)> Suas informações foram registadas com sucesso! ");
+        System.out.println(" ・ Nome: " + nome);
+        System.out.println(" ・ Contacto: " + contacto);
+        System.out.println(" ・ e-mail: " + email);
     }
 
     /**
@@ -530,8 +536,8 @@ public class Biblioteca {
      * @throws FileNotFoundException se o ficheiro não existir
      */
     public static void imprimeMapaAssentos(String caminho, int filas, int lugares) throws FileNotFoundException {
-        System.out.println("____________________________________________________");
-        System.out.println("----------------------- ECRA -----------------------");
+        System.out.println("________________________________________________________");
+        System.out.println("------------------------- ECRA -------------------------");
         System.out.println();
 
         int[][] matrizAssentos = leMatrizSala(caminho, filas, lugares); //cria uma matriz com o ficheiro da sala
@@ -562,9 +568,9 @@ public class Biblioteca {
         }
 
         //legendas
-        System.out.println("____________________________________________________");
+        System.out.println("________________________________________________________");
         System.out.println("| O | Lugar Livre                | X | Lugar Ocupado");
-        System.out.println("____________________________________________________");
+        System.out.println("________________________________________________________");
 
         //estatisticas da sala
         int lugaresTotal = filas * lugares;
@@ -575,7 +581,7 @@ public class Biblioteca {
         System.out.println("[ " + lugaresLivres + " ] Livres                        [ " + lugaresOcupados + " ] Ocupados");
         System.out.println("--Taxa de Ocupação Atual: " + taxaOcupacao + " %");
         System.out.println("--Lotação Total da Sala: " + lugaresTotal + " lugares");
-        System.out.println("____________________________________________________");
+        System.out.println("________________________________________________________");
 
     }
 
@@ -620,8 +626,8 @@ public class Biblioteca {
         sc.close();
 
         //IMPRIME TOP3
-        System.out.println("-- TOP 3 Filmes de Maior Receita!                 --");
-        System.out.println("----------------------------------------------------");
+        System.out.println("-- TOP 3 Filmes de Maior Receita!                     --");
+        System.out.println("--------------------------------------------------------");
         //i=posicao (primeiro, segundo ou terceiro lugar)
         for (int i = 1; i <= 3; i++) { //ciclo de 1 a 3 na posicao do top3
             int primeiroLugar = -1; // posição neutra. Explicação: o ranking vai de 0 a totalFilmes, por isso "-1" define uma posicao limpa/neutra/vazia.
@@ -649,9 +655,9 @@ public class Biblioteca {
         //20pontos se classificacao >=8
         //10pontos se classificacao >=9
 
-        System.out.println("____________________________________________________");
-        System.out.println("--    Temos as melhores recomendações para si!    --");
-        System.out.println("--     Precisamos de mais algumas informações     --");
+        System.out.println("________________________________________________________");
+        System.out.println("--      Temos as melhores recomendações para si!      --");
+        System.out.println("--        Precisamos de mais algumas informações      --");
         System.out.println("Por favor, introduza a seguir...");
         int idadeInformada = leInteiro("Idade: ");
         System.out.print("Género: ");
@@ -736,7 +742,7 @@ public class Biblioteca {
             if (primeiroLugar == -1) { //quando a melhor posicao no raking nao for mais neutra
                 if (posicao == 1) { // se for 1, entao nao ha nenhum filme
                     System.out.println("Lamentamos, não temos recomendações para si.");
-                    System.out.println("____________________________________________________");
+                    System.out.println("________________________________________________________");
                 }
                 break;
             }
@@ -745,6 +751,98 @@ public class Biblioteca {
             System.out.println(posicao + "º lugar: " + titulo[primeiroLugar] + " | " + genero[primeiroLugar] + " | " + duracao[primeiroLugar] + " min | " + classificacao[primeiroLugar] + " | " + pontos[primeiroLugar] + " pontos");
             pontos[primeiroLugar]= -1; //remove o primeiro lugar do ciclo
         }
+    }
+
+
+    public static void quizCinematografico(int numPerguntas, String modalidade) throws FileNotFoundException {
+        Scanner sc = new Scanner(new File("Ficheiro/GrandeEcra_Quiz.csv"));
+        sc.nextLine(); // salta o cabeçalho
+        //conta o total de questoes no ficheiro
+        int totalPerguntas = 0;
+        while (sc.hasNextLine()) {
+            sc.nextLine();
+            totalPerguntas++;
+        }
+        sc.close();
+
+        // define o array de questoes
+        String[][] quiz = new String[totalPerguntas][6];
+        sc = new Scanner(new File("Ficheiro/GrandeEcra_Quiz.csv"));
+        sc.nextLine(); // salta o cabeçalho
+
+        for (int i = 0; i < totalPerguntas; i++) {
+            String[] linha = sc.nextLine().split(";");
+            for (int j = 0; j < 6; j++) {
+                quiz[i][j] = linha[j];
+            }
+        }
+        sc.close();
+
+        //sorteio random
+        Random aleatorio = new Random();
+        boolean[] jaSaiu = new boolean[totalPerguntas]; // para não repetir perguntas
+        int certas = 0;
+
+
+        System.out.println("Quiz cabecelho");
+
+        for (int i = 0; i < numPerguntas; i++) {
+            // sorteia uma questao, sem repetir
+            int sorteada = aleatorio.nextInt(totalPerguntas);
+            while (jaSaiu[sorteada]) {
+                sorteada = aleatorio.nextInt(totalPerguntas);
+            }
+            jaSaiu[sorteada] = true;
+
+            // imprime a questao
+            System.out.println("Pergunta " + (i + 1) + " de " + numPerguntas);
+            System.out.println(quiz[sorteada][0]);
+            for (int k = 1; k <= 4; k++) {
+                System.out.println(k + ". " + quiz[sorteada][k]);
+            }
+
+            //avalia a resposta
+            int resposta = leInteiro("-<<>> Introduza a resposta: ");
+            while (resposta < 1 || resposta > 4) {
+                System.out.println("Ooops! Escolha uma resposta entre 1 e 4.");
+                resposta = leInteiro("-<<>> Introduza a resposta: ");
+            }
+
+            int certa = Integer.parseInt(quiz[sorteada][5]);
+            if (certa == resposta) {
+                System.out.println("Resposta correta!");
+                certas++;
+            } else {
+                System.out.println("Resposta incorreta!");
+                System.out.println("A resposta correta é: " + certa + ".");
+                System.out.println(quiz[sorteada][certa]);
+                System.out.println("--------------------------------------------------------");
+            }
+        }
+
+        //classificacao final
+        int erradas = numPerguntas - certas;
+        int percentagem = certas * 100 / numPerguntas;
+
+        String classificacao;
+        if (percentagem < 25) {
+            classificacao = "Só veio pelas pipocas";
+        } else if (percentagem < 50) {
+            classificacao = "Só vê ao domingo à tarde";
+        } else if (percentagem < 75) {
+            classificacao = "Cinéfilo de bancada";
+        } else if (percentagem < 100) {
+            classificacao = "Spielberg da freguesia";
+        } else {
+            classificacao = "Óscar de Ouro";
+        }
+
+        System.out.println("--------------------------------------------------------");
+        System.out.println("Respostas certas: " + certas);
+        System.out.println("Respostas erradas: " + erradas);
+        System.out.println("Percentagem de sucesso: "+ percentagem);
+        System.out.println("Classificação: " + classificacao);
+
     }
 }
 

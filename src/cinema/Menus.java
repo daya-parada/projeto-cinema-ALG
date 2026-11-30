@@ -1,6 +1,7 @@
 package cinema;
 import java.io.FileNotFoundException;
 import static cinema.Biblioteca.*;
+import static cinema.Biblioteca.quizCinematografico;
 
 public class Menus {
 
@@ -12,28 +13,26 @@ public class Menus {
     public static void mainMenu() throws FileNotFoundException {
         int opcaoUtilizador;
         do {
-            System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
-            System.out.println("xxx                  Grande Ecrã                 xxx");
-            System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
-            System.out.println("-Bem vindo ao Menu Principal do Cinema Grande Ecrã!-");
-            System.out.println("----------------------------------------------------");
-            System.out.println("-- Por favor, identifique-se!                     --");
-            System.out.println("----------------------------------------------------");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("<<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>>");
+            System.out.println("xxx               G R A N D E   E C R A              xxx");
+            System.out.println("<<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>>");
+            System.out.println("-<<>>------- Bem vindo ao Cinema Grande Ecrã! ------<<>>");
+            System.out.println("                       \\\\ (^_^) //                     ");
+            System.out.println("--------------------------------------------------------");
+            System.out.println(" (>^_^)> Por favor, identifique-se!                   --");
+            System.out.println("--------------------------------------------------------");
             System.out.println("[1] Equipa da Administração");
             System.out.println("[2] Cliente");
-            System.out.println("____________________________________________________");
+            System.out.println("________________________________________________________");
             System.out.println("[0] Encerrar");
-            System.out.println("----------------------------------------------------");
-            opcaoUtilizador = leInteiro("-- Introduza uma opção válida: ");
-            System.out.println("----------------------------------------------------");
+            System.out.println("--------------------------------------------------------");
+            opcaoUtilizador = leInteiro("-<<>> Introduza uma opção válida: ");
+            System.out.println("--------------------------------------------------------");
 
             switch (opcaoUtilizador) {
                 case 0: // encerra o programa
-                    System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
-                    System.out.println("xxx                                              xxx");
-                    System.out.println("xxx                  VOLTE SEMPRE!               xxx");
-                    System.out.println("xxx                                              xxx");
-                    System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
+                    leFicheiroImprimeNaConsola("Ficheiro/GrandeEcra_Copyright.txt");
                     break;
                 case 1: // menu da equipa de administração
                     solicitaAutenticacao();
@@ -58,24 +57,26 @@ public class Menus {
     public static void adminMenu() throws FileNotFoundException {
         int opcaoUtilizador;
         do {
-            System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
-            System.out.println("xxx                 Administração                xxx");
-            System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
-            System.out.println("--- Bem Vindo ao Menu da Equipa de Administração!---");
-            System.out.println("----------------------------------------------------");
-            System.out.println("-- O que deseja fazer?                            --");
-            System.out.println("----------------------------------------------------");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("<<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>>");
+            System.out.println("xxx              A D M I N I S T R A C Ã O           xxx");
+            System.out.println("<<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>>");
+            System.out.println("--    Bem Vindo ao Menu da Equipa de Administração!   --");
+            System.out.println("________________________________________________________");
+            System.out.println(" (>'')> O que deseja fazer?                           --");
+            System.out.println("--------------------------------------------------------");
             System.out.println("[1] Consultar Ficheiros"); //feito
             System.out.println("[2] Consultar Estatísticas Gerais de Vendas"); //feito
             System.out.println("[3] Consultar Receita por Sala"); //feito
             System.out.println("[4] Consultar Receita por Filme"); //feito
             System.out.println("[5] Ver Top 3 Filmes de maior receita"); //feito
             System.out.println("[6] Fazer reset da lotação de uma sala"); //feito
-            System.out.println("____________________________________________________");
+            System.out.println("________________________________________________________");
             System.out.println("[0] Retornar ao Menu Principal");
-            System.out.println("----------------------------------------------------");
-            opcaoUtilizador = leInteiro("-- Introduza uma opção válida: ");
-            System.out.println("----------------------------------------------------");
+            System.out.println("--------------------------------------------------------");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            opcaoUtilizador = leInteiro("-<<>> Introduza uma opção válida: ");
+            System.out.println("--------------------------------------------------------");
 
             switch (opcaoUtilizador) {
                 case 0:
@@ -117,25 +118,27 @@ public class Menus {
     public static void clienteMenu() throws FileNotFoundException {
         int opcaoUtilizador;
         do {
-            System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
-            System.out.println("xxx                    Cliente                   xxx");
-            System.out.println("xxx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xx==xxx");
-            System.out.println("--Bem Vindo ao Menu do Cliente Cinema Grande Ecrã!--");
-            System.out.println("----------------------------------------------------");
-            System.out.println("-- O que deseja fazer?                            --");
-            System.out.println("----------------------------------------------------");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("<<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>>");
+            System.out.println("xxx                   C L I E N T E                  xxx");
+            System.out.println("<<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>><<>>");
+            System.out.println("--  Bem Vindo ao Menu do Cliente Cinema Grande Ecrã!  --");
+            System.out.println("________________________________________________________");
+            System.out.println(" (>'')> O que deseja fazer?                           --");
+            System.out.println("--------------------------------------------------------");
             System.out.println("[1] Criar uma Nova Conta"); //feito
             System.out.println("[2] Consultar Cartaz Cinematográfico"); //feito
             System.out.println("[3] Buscar Filmes por Género"); //feito
             System.out.println("[4] Visualizar Mapa de Assentos de uma sala"); //feito
             System.out.println("[5] Reservar Bilhetes"); //feito
             System.out.println("[6] Receber Recomendação de Filmes"); //feito
-            System.out.println("[7] Participar de um Quiz Cinematográfico"); // EM CONSTRUCAO
-            System.out.println("____________________________________________________");
+            System.out.println("[7] Participar de um Quiz Cinematográfico"); // feito
+            System.out.println("________________________________________________________");
             System.out.println("[0] Retornar ao Menu Principal");
-            System.out.println("----------------------------------------------------");
-            opcaoUtilizador = leInteiro("-- Introduza uma opção válida: ");
-            System.out.println("----------------------------------------------------");
+            System.out.println("--------------------------------------------------------");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            opcaoUtilizador = leInteiro("-<<>> Introduza uma opção válida: ");
+            System.out.println("--------------------------------------------------------");
 
             switch (opcaoUtilizador) {
                 case 0:
@@ -164,8 +167,7 @@ public class Menus {
                     primaEnter();
                     break;
                 case 7:
-                    System.out.println("______________________________________________________");
-                    System.out.println("EM CONSTRUCAO");
+                    quizMenu();
                     primaEnter();
                     break;
                 default:
@@ -184,11 +186,12 @@ public class Menus {
     public static void consultaFicheirosMenu() throws FileNotFoundException {
         int opcaoFicheiro;
         do {
-            System.out.println("----------------------------------------------------");
-            System.out.println("                 Consultar Ficheiros                ");
-            System.out.println("----------------------------------------------------");
-            System.out.println("-- Que Ficheiro deseja consultar?");
-            System.out.println("----------------------------------------------------");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("--                Consultar Ficheiros                 --");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("________________________________________________________");
+            System.out.println(" (>'')> Que Ficheiro deseja consultar?                --");
+            System.out.println("--------------------------------------------------------");
             System.out.println("[1] GrandeEcra_AdminLogin.csv");
             System.out.println("[2] GrandeEcra_Bilhetes.csv");
             System.out.println("[3] GrandeEcra_Cartaz.txt");
@@ -198,15 +201,16 @@ public class Menus {
             System.out.println("[7] Sala_Mar.csv");
             System.out.println("[8] Sala_Sol.csv");
             System.out.println("[9] Sala_Terra.csv");
-            System.out.println("____________________________________________________");
+            System.out.println("________________________________________________________");
             System.out.println("[0] Retornar ao Menu da Equipa de Administração!");
-            System.out.println("----------------------------------------------------");
-            opcaoFicheiro = leInteiro("Introduza uma opção válida: ");
+            System.out.println("--------------------------------------------------------");
+            opcaoFicheiro = leInteiro("-<<>> Introduza uma opção válida: ");
+            System.out.println("--------------------------------------------------------");
 
             if (opcaoFicheiro !=0) { // cabecalho do ficheiro
-                System.out.println("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
-                System.out.println("                  Início do Ficheiro                ");
-                System.out.println("____________________________________________________");
+                System.out.println("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
+                System.out.println("                    Início do Ficheiro                  ");
+                System.out.println("________________________________________________________");
             }
 
             switch (opcaoFicheiro) {
@@ -246,8 +250,8 @@ public class Menus {
 
             }
             if (opcaoFicheiro >= 1 && opcaoFicheiro <= 9) { // imprime rodapé, se a opcao foi valida
-                System.out.println("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
-                System.out.println("                   Fim do Ficheiro                  ");
+                System.out.println("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
+                System.out.println("                     Fim do Ficheiro                    ");
                 primaEnter();
             }
 
@@ -264,18 +268,21 @@ public class Menus {
     public static void consultaSalaReceitaMenu() throws FileNotFoundException {
         int opcaoSala;
         do {
-            System.out.println("----------------------------------------------------");
-            System.out.println("            Consultar Receita de uma Sala           ");
-            System.out.println("----------------------------------------------------");
-            System.out.println("-- Que Sala deseja consultar?");
-            System.out.println("----------------------------------------------------");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("--            Consultar Receita de uma Sala           --");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("________________________________________________________");
+            System.out.println(" (>'')> Que Sala deseja consultar?                    --");
+            System.out.println("--------------------------------------------------------");
             System.out.println("[1] Sala Mar");
             System.out.println("[2] Sala Sol");
             System.out.println("[3] Sala Terra");
-            System.out.println("____________________________________________________");
+            System.out.println("________________________________________________________");
             System.out.println("[0] Retornar ao Menu da Equipa de Administração!");
-            System.out.println("----------------------------------------------------");
-            opcaoSala = leInteiro("Introduza uma opção válida: ");
+            System.out.println("--------------------------------------------------------");
+            opcaoSala = leInteiro("-<<>> Introduza uma opção válida: ");
+            System.out.println("--------------------------------------------------------");
+
             switch (opcaoSala) {
                 case 0:
                     System.out.println("Escolheu Retornar");
@@ -309,15 +316,18 @@ public class Menus {
         String tituloFilme;
         int opcaoFilme;
         do {
-            System.out.println("----------------------------------------------------");
-            System.out.println("           Consultar a Receita de um Filme          ");
-            System.out.println("----------------------------------------------------");
-            System.out.println("-- Escolha uma opção:");
-            System.out.println("----------------------------------------------------");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("--           Consultar a Receita de um Filme          --");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("________________________________________________________");
+            System.out.println(" (>'')> Escolha uma opção:                            --");
+            System.out.println("--------------------------------------------------------");
             System.out.println("[1] Introduzir o nome de filme");
-            System.out.println("____________________________________________________");
+            System.out.println("________________________________________________________");
             System.out.println("[0] Retornar ao Menu da Equipa de Administração!");
-            opcaoFilme = leInteiro("Introduza uma opção válida: ");
+            System.out.println("--------------------------------------------------------");
+            opcaoFilme = leInteiro("-<<>> Introduza uma opção válida: ");
+            System.out.println("--------------------------------------------------------");
 
             switch (opcaoFilme) {
                 case 0:
@@ -325,9 +335,9 @@ public class Menus {
                     encerraMenu(); //volta ao menu da administração
                     break;
                 case 1:
-                    System.out.println("----------------------------------------------------");
+                    System.out.println("________________________________________________________");
                     System.out.println("Por favor,");
-                    System.out.println("Introduza o título do filme: ");
+                    System.out.println("-<<>> Introduza o título do filme: ");
                     tituloFilme = input.nextLine();
 
                     receitaFilme(tituloFilme);
@@ -349,18 +359,20 @@ public class Menus {
     public static void consultaSalaResetMenu() throws FileNotFoundException {
         int opcaoSala;
         do {
-            System.out.println("----------------------------------------------------");
-            System.out.println("             Reset da Ocupação de Salas             ");
-            System.out.println("----------------------------------------------------");
-            System.out.println("-- Para qual Sala deseja fazer reset à ocupação? ---");
-            System.out.println("----------------------------------------------------");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("--             Reset da Ocupação de Salas             --");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("________________________________________________________");
+            System.out.println(" (>'')> Para qual Sala deseja fazer reset à ocupação? --");
+            System.out.println("--------------------------------------------------------");
             System.out.println("[1] Sala Mar");
             System.out.println("[2] Sala Sol");
             System.out.println("[3] Sala Terra");
-            System.out.println("____________________________________________________");
+            System.out.println("________________________________________________________");
             System.out.println("[0] Retornar ao Menu da Equipa de Administração!");
-            System.out.println("----------------------------------------------------");
-            opcaoSala = leInteiro("Introduza uma opção válida: ");
+            System.out.println("--------------------------------------------------------");
+            opcaoSala = leInteiro("-<<>> Introduza uma opção válida: ");
+            System.out.println("--------------------------------------------------------");
             switch (opcaoSala) {
                 case 0:
                     System.out.println("Escolheu Retornar");
@@ -394,11 +406,12 @@ public class Menus {
     public static void consultaGeneroMenu() throws FileNotFoundException {
         String opcaoGenero;
         do {
-            System.out.println("----------------------------------------------------");
-            System.out.println("              Buscar Filmes por Género              ");
-            System.out.println("----------------------------------------------------");
-            System.out.println("-- Que Género deseja consultar?");
-            System.out.println("----------------------------------------------------");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("--              Buscar Filmes por Género              --");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("________________________________________________________");
+            System.out.println(" (>'')> Que Género deseja consultar?                  --");
+            System.out.println("--------------------------------------------------------");
             System.out.println("Ação");
             System.out.println("Animação");
             System.out.println("Aventura");
@@ -408,13 +421,12 @@ public class Menus {
             System.out.println("Ficção Científica");
             System.out.println("Romance");
             System.out.println("Terror");
-            System.out.println("____________________________________________________");
+            System.out.println("________________________________________________________");
             System.out.println("[0] Retornar ao Menu do Cliente!");
-            System.out.println("----------------------------------------------------");
-            System.out.print("Introduza o género: ");
+            System.out.println("--------------------------------------------------------");
+            System.out.print("-<<>> Introduza o género: ");
             opcaoGenero = input.nextLine().toLowerCase();
-            System.out.println();
-            System.out.println("----------------------------------------------------");
+            System.out.println("--------------------------------------------------------");
 
             switch (opcaoGenero) {
                 case "0":
@@ -478,38 +490,41 @@ public class Menus {
     public static void consultaMapaAssentosMenu() throws FileNotFoundException {
         int opcaoSala;
         do {
-            System.out.println("----------------------------------------------------");
-            System.out.println("                  Consultar Lugares                 ");
-            System.out.println("----------------------------------------------------");
-            System.out.println("-- Que Sala deseja consultar?");
-            System.out.println("----------------------------------------------------");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("--                   Consultar Lugares                --");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("________________________________________________________");
+            System.out.println(" (>'')> Que Sala deseja consultar?                    --");
+            System.out.println("--------------------------------------------------------");
             System.out.println("[1] Sala Mar");
             System.out.println("[2] Sala Sol");
             System.out.println("[3] Sala Terra");
-            System.out.println("____________________________________________________");
+            System.out.println("________________________________________________________");
             System.out.println("[0] Retornar ao Menu de Clientes!");
-            System.out.println("----------------------------------------------------");
-            opcaoSala = leInteiro("Introduza uma opção válida: ");
+            System.out.println("--------------------------------------------------------");
+            opcaoSala = leInteiro("-<<>> Introduza uma opção válida: ");
+            System.out.println("--------------------------------------------------------");
+
             switch (opcaoSala) {
                 case 0:
                     System.out.println("Escolheu Retornar");
                     encerraMenu(); //volta ao menu de clientes
                     break;
                 case 1:
-                    System.out.println("----------------------------------------------------");
-                    System.out.println("--------------------- SALA MAR ---------------------");
+                    System.out.println("________________________________________________________");
+                    System.out.println("----------------------- SALA MAR -----------------------");
                     imprimeMapaAssentos("Ficheiro/Sala_Mar_teste.csv", 6,8);
                     primaEnter(); //pausa (solicita ENTER para continuar)
                     break;
                 case 2:
-                    System.out.println("----------------------------------------------------");
-                    System.out.println("--------------------- SALA SOL ---------------------");
+                    System.out.println("________________________________________________________");
+                    System.out.println("----------------------- SALA SOL -----------------------");
                     imprimeMapaAssentos("Ficheiro/Sala_Sol_teste.csv", 12, 16);
                     primaEnter(); //pausa (solicita ENTER para continuar)
                     break;
                 case 3:
-                    System.out.println("----------------------------------------------------");
-                    System.out.println("--------------------- SALA TERRA -------------------");
+                    System.out.println("________________________________________________________");
+                    System.out.println("----------------------- SALA TERRA ---------------------");
                     imprimeMapaAssentos("Ficheiro/Sala_Terra_teste.csv", 10, 12);
                     primaEnter(); //pausa (solicita ENTER para continuar)
                     break;
@@ -529,18 +544,20 @@ public class Menus {
     public static void consultaSalaReservaMenu() throws FileNotFoundException {
         int opcaoSala;
         do {
-            System.out.println("----------------------------------------------------");
-            System.out.println("                 Reservar Bilhetes                  ");
-            System.out.println("----------------------------------------------------");
-            System.out.println("-- Em que Sala deseja reservar um bilhete?        --");
-            System.out.println("----------------------------------------------------");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("--                  Reservar Bilhetes                 --");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("________________________________________________________");
+            System.out.println(" (>'')> Em que Sala deseja reservar um bilhete?       --");
+            System.out.println("--------------------------------------------------------");
             System.out.println("[1] Sala Mar");
             System.out.println("[2] Sala Sol");
             System.out.println("[3] Sala Terra");
-            System.out.println("____________________________________________________");
+            System.out.println("________________________________________________________");
             System.out.println("[0] Retornar ao Menu de Clientes!");
-            System.out.println("----------------------------------------------------");
-            opcaoSala = leInteiro("Introduza uma opção válida: ");
+            System.out.println("--------------------------------------------------------");
+            opcaoSala = leInteiro("-<<>> Introduza uma opção válida: ");
+            System.out.println("--------------------------------------------------------");
             switch (opcaoSala) {
                 case 0:
                     System.out.println("Escolheu Retornar");
@@ -556,6 +573,47 @@ public class Menus {
                     break;
                 case 3:
                     reservaBilhetes("Ficheiro/Sala_Terra_teste.csv", "Terra", 10, 12);
+                    primaEnter();
+                    break;
+                default:
+                    mensagemMenuDefault();
+                    primaEnter();
+            }
+        } while (opcaoSala != 0);
+    }
+
+    public static void quizMenu() throws FileNotFoundException {
+        int opcaoSala;
+        do {
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("--                Quiz Cinematográfico                --");
+            System.out.println("<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:<:>:");
+            System.out.println("________________________________________________________");
+            System.out.println(" (>'')> Escolha o quizz!      --");
+            System.out.println("--------------------------------------------------------");
+            System.out.println("[1] Curta-Metragem (5 perguntas)");
+            System.out.println("[2] Longa-Metragem (10 perguntas)");
+            System.out.println("[3] Saga Completa (20 perguntas)");
+            System.out.println("________________________________________________________");
+            System.out.println("[0] Retornar ao Menu de Clientes!");
+            System.out.println("--------------------------------------------------------");
+            opcaoSala = leInteiro("-<<>> Introduza uma opção válida: ");
+            System.out.println("--------------------------------------------------------");
+            switch (opcaoSala) {
+                case 0:
+                    System.out.println("Escolheu Retornar");
+                    encerraMenu();
+                    break;
+                case 1:
+                    quizCinematografico(5,"CURTA-METRAGEM");
+                    primaEnter();
+                    break;
+                case 2:
+                    quizCinematografico(10,"LONGA-METRAGEM");
+                    primaEnter();
+                    break;
+                case 3:
+                    quizCinematografico(20,"SAGA-COMPLETA");
                     primaEnter();
                     break;
                 default:
