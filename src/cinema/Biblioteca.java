@@ -18,7 +18,7 @@ public class Biblioteca {
     public static int leInteiro(String mensagem) {
         System.out.print(mensagem);
         while (!input.hasNextInt()) { //enquanto não for um número inteiro
-            System.out.print("Ooops! Esta opção não é válida. Tente outra vez!");
+            System.out.println("Ooops! Esta opção não é válida. Tente outra vez!");
             System.out.print(mensagem);
             input.next(); // descarta o input do utilizador
         }
@@ -47,7 +47,7 @@ public class Biblioteca {
     }
 
     /**
-     * Imprime uma mensagem a ser apresentada no "case 0" dos menus do programa.
+     * Imprime uma mensagem a ser apresentada no "case 0" de todos os menus do programa.
      */
     public static void encerraMenu() {
         System.out.println("Encerrando este menu...");
@@ -102,8 +102,8 @@ public class Biblioteca {
      * @throws FileNotFoundException – se o ficheiro não existir
      */
     public static void solicitaAutenticacao() throws FileNotFoundException {
-        System.out.println("--   ( ͡• _•)  RESTRITO! Por favor, efetue o login!    --");
-        System.out.println("⌀ ----- ⌀ ----- ⌀ ----- ⌀ ----- ⌀ ----- ⌀ ----- ⌀ ----- ⌀");
+        System.out.println("--  ( ͡• _•)  RESTRITO! Por favor, efetue o login!    --");
+        System.out.println("⌀ --- ⌀ ----- ⌀ ----- ⌀ ----- ⌀ ----- ⌀ ----- ⌀ --- ⌀");
         System.out.print("Login: ");
         String utilizador = input.nextLine();
         System.out.print("Password: ");
@@ -113,10 +113,11 @@ public class Biblioteca {
             System.out.println("-------------   (>^_^)> ACESSO CONCEDIDO!   ------------");
             Menus.adminMenu(); //abre o menu
         } else {
-            System.out.println("⌀ ---- ⌀ ---- ⌀   Q('.'Q) ACESSO NEGADO! ⌀ ---- ⌀ ---- ⌀");
+            System.out.println("⌀ --- ⌀ ---- ⌀   Q('.'Q) ACESSO NEGADO! ⌀ ---- ⌀ --- ⌀");
             System.out.println("Ooops! Login ou password incorretos.");
             primaEnter(); //pausa (solicita ENTER para voltar ao menu)
             System.out.println("--------------------------------------------------------");
+
         }
     }
 
@@ -410,7 +411,7 @@ public class Biblioteca {
     }
 
     /**
-     *
+     * Funcao que recebe
      * @param caminho a localização do ficheiro da sala
      * @param sala    nome da sala
      * @param fila    linhas da matriz da sala
@@ -585,6 +586,39 @@ public class Biblioteca {
 
     }
 
+    public static int comparaComAlfabeto(String letra) {
+        String []alfabeto = {"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "x","z"};
+        for (int i=0; i< alfabeto.length; i++) {
+            if (alfabeto[i].equals(letra)) {
+                return i;
+            }
+        }
+        return -1; //apenas quando nao encontra letra
+    }
+
+
+    public static boolean ordemAlfabetica(String a, String b) {
+        String[] letrasA = a.toLowerCase().split("");
+        String[] letrasB = b.toLowerCase().split("");
+
+        int maisCurto = letrasA.length;
+        if (letrasB.length < maisCurto) {
+            maisCurto = letrasB.length; //titulo mais curto
+        }
+
+        for (int i=0; i < maisCurto; i++) {
+            int posA = comparaComAlfabeto(letrasA[i]);
+            int posB = comparaComAlfabeto(letrasB[i]);
+            if (posA < posB) {
+                return true;
+            }
+            if (posA > posB) {
+                return false;
+            }
+        }
+        return letrasA.length < letrasB.length;
+    }
+
     public static void calculaTop3() throws FileNotFoundException {
         // conta quantos filmes existem no ficheiro Filmes.csv
         Scanner sc = new Scanner(new File("Ficheiro/GrandeEcra_Filmes.csv"));
@@ -635,6 +669,9 @@ public class Biblioteca {
                 if (bilhetesVendidos[j] > 0) { //aceita apenas filmes com bilhetes vendidos
                     if (primeiroLugar == -1 || receitaFilme[j] > receitaFilme[primeiroLugar]) {
                         primeiroLugar = j;
+                    } else if (receitaFilme[j] == receitaFilme[primeiroLugar]
+                            && ordemAlfabetica(tituloFilme[j], tituloFilme[primeiroLugar])) {
+                        primeiroLugar = j;  // em caso de empate, fica o que vem primeiro no alfabeto
                     }
                 }
             }
